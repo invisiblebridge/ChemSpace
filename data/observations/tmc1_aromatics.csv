@@ -1,0 +1,26 @@
+# Aromatic species in TMC-1 (cyanopolyyne peak). Abundances are fractional, relative to H2, from GOTHAM (Green Bank Telescope) column densities.
+# CONVERSION: x = N_T / N(H2), with N(H2) = 1.0e22 cm^-2. This is the GOTHAM convention (McGuire et al. 2021; Burkhardt et al. 2021; Sita et al. 2022) and the one used in the RATE22 TMC-1 table.
+# N_T is the total over the four GOTHAM velocity components. Each row below is for one isomer (not a sum of isomers).
+# sigma_dex = log10(1 + larger relative 1-sigma error) from the paper's MCMC 16th-84th percentile range. These are statistical only: they do not include
+#   the N(H2) uncertainty (factor ~2) or the source-size covariance. Consider a floor of ~0.2-0.3 dex when fitting.
+# c-C9H8 (indene): GOTHAM DR4 value 9.04(+0.96/-0.96)e12 from Sita et al. 2022 (Table B1). It supersedes the DR2 value 9.60(+4.33/-1.57)e12 (Burkhardt et al. 2021).
+#   The independent QUIJOTE (Yebes 40m) abstract gives N = (1-2)e13 cm^-2 for indene and c-C5H6 (Cernicharo et al. 2021, A&A 649, L15, doi:10.1051/0004-6361/202141156; arXiv:2104.13991),
+#   i.e. x = 1-2e-9. That is a factor of ~1.1-2.2 above GOTHAM, so the GOTHAM sigma understates the systematic uncertainty.
+# 1-/2-C10H7CN: DR2 MCMC totals from McGuire et al. 2021 (Science 371, 1265) as re-tabulated in Burkhardt et al. 2021 (ApJL 913, L18, Table 3).
+#   1-CNN: 7.35(+3.30/-4.63)e11 (the McGuire arXiv text gives the lower error as -3.33/+4.63; the larger error, 4.63, is used either way).
+#   2-CNN: 7.05(+4.50/-3.23)e11.
+# c-C9H7CN: the network species lumps all cyanoindene isomers. The observed value is 2-cyanoindene only, 2.10(+0.60/-0.46)e11 (Sita et al. 2022, DR4).
+#   Upper limits for the other isomers (Sita 2022, Table 5; 97.5th percentile): 4-: <1.7e11, 5-: <5.1e11, 6-: <3.3e11, 7-: <4.7e11. Isomers 1- and 3- have no laboratory frequencies.
+# C6H5CN: the GOTHAM DR2 value 1.73(+0.85/-0.10)e12 (Burkhardt et al. 2021, Table 3; McGuire et al. 2021). The RATE22 table lists 1.6e-10.
+# C5H5CN (cyanocyclopentadienes) is omitted because RATE22's TMC-1 table already lists C5H5CN = 1.0e-10 (Lee et al. 2021a).
+#   For reference, the GOTHAM values are 1-C5H5CN 8.27e11 and 2-C5H5CN 1.89e11 (Burkhardt et al. 2021, Table 3). Their sum, 1.0e12, gives x = 1.0e-10.
+# C10H8 (naphthalene) has no permanent dipole moment, so it has no pure rotational spectrum and cannot be detected by radio. No observational upper limit exists for TMC-1,
+#   so it is omitted. The only constraints are model-based inferences from the CN-derivatives: Sita et al. 2022 report HC:CN ratios of about 20 in models.
+# Benzene (C6H6) and indenyl (c-C9H7) are not directly observed either (C6H6 is nonpolar; no TMC-1 indenyl detection was found).
+# Cyanopyrenes and cyanocoronene are omitted because their parent species are not in aromatics_candidates.csv.
+species,observed,is_upper_limit,sigma_dex,ref_code,reference
+c-C9H8,9.04e-10,0,0.044,GOT-S22,"Sita et al. 2022, ApJL 938, L12 (doi:10.3847/2041-8213/ac92f4); GOTHAM DR4"
+1-C10H7CN,7.35e-11,0,0.212,GOT-M21,"McGuire et al. 2021, Science 371, 1265 (doi:10.1126/science.abb7535); GOTHAM DR2"
+2-C10H7CN,7.05e-11,0,0.214,GOT-M21,"McGuire et al. 2021, Science 371, 1265 (doi:10.1126/science.abb7535); GOTHAM DR2"
+c-C9H7CN,2.10e-11,0,0.109,GOT-S22,"Sita et al. 2022, ApJL 938, L12 (doi:10.3847/2041-8213/ac92f4); 2-cyanoindene only"
+C6H5CN,1.73e-10,0,0.174,GOT-B21,"Burkhardt et al. 2021, ApJL 913, L18 Table 3 (doi:10.3847/2041-8213/abfd3a); McGuire et al. 2021; GOTHAM DR2"

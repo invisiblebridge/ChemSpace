@@ -1,0 +1,409 @@
+{
+  "iteration": 1,
+  "environment": {
+    "name": "TMC-1 (RATE22 dark cloud)",
+    "temperature": 10.0,
+    "n_H2": 10000.0,
+    "zeta": 1.3e-17,
+    "A_V": 10.0,
+    "G0": 1.0,
+    "albedo": 0.5,
+    "h2_grain_k0": 5.2e-17
+  },
+  "best_time_yr": 203391.7501372293,
+  "metrics": {
+    "D": 2.2966338595209823,
+    "D_red": 1.411122781649056,
+    "N_R": 15,
+    "N_within_10": 56,
+    "n_detected": 136
+  },
+  "loop1_species": [
+    "C6H5CN",
+    "C6H5CCH"
+  ],
+  "loop2_species": [
+    "C5H5CN",
+    "1-C10H7CN",
+    "2-C10H7CN",
+    "c-C9H8",
+    "c-C9H7CN"
+  ],
+  "consistent_species": [],
+  "missing_species": [
+    "c-C5H",
+    "c-C3HCCH"
+  ],
+  "proposals": [
+    {
+      "reaction_key": "umist:2992",
+      "reaction": "CH4 + C5H2+ -> C6H5+ + H",
+      "origin": "UMIST RATE22",
+      "type": "IN",
+      "rung": 1,
+      "method": "Capture theory (Langevin / ADO / SACM with dipole from rate22_dipole.specs), then check product branching with DFT",
+      "cost": 1.0,
+      "expected_gain_dex2": 0.2294,
+      "priority": 0.22941,
+      "targets": {
+        "C6H5CN": 0.371
+      },
+      "current_uncertainty_factor": 2.0,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Herbst & Leung, ApJS, 69, 271 (1989)",
+      "current_doi": "10.1086/191314"
+    },
+    {
+      "reaction_key": "umist:3447",
+      "reaction": "H3+ + C -> CH+ + H2",
+      "origin": "UMIST RATE22",
+      "type": "IN",
+      "rung": 1,
+      "method": "Capture theory (Langevin / ADO / SACM with dipole from rate22_dipole.specs), then check product branching with DFT",
+      "cost": 1.0,
+      "expected_gain_dex2": 0.1385,
+      "priority": 0.138482,
+      "targets": {
+        "C5H5CN": 0.415
+      },
+      "current_uncertainty_factor": 2.0,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Prasad and Huntress 1980",
+      "current_doi": "10.1086/190665"
+    },
+    {
+      "reaction_key": "umist:7545",
+      "reaction": "O + C2H -> CO + CH",
+      "origin": "UMIST RATE22",
+      "type": "NN",
+      "rung": 2,
+      "method": "DFT + CCSD(T) single points to test for a (submerged) barrier; capture-theory rate if barrierless",
+      "cost": 10.0,
+      "expected_gain_dex2": 0.7923,
+      "priority": 0.07923,
+      "targets": {
+        "C6H5CCH": -0.607
+      },
+      "current_uncertainty_factor": 10.0,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Wakelam V et al, ApJS, 199, 21 (2012)",
+      "current_doi": "10.1088/0067-0049/199/1/21"
+    },
+    {
+      "reaction_key": "ext:AROM007",
+      "reaction": "C6H5 + HCCCHCHCN -> 1-C10H7CN + H",
+      "origin": "extension:aromatics_candidates",
+      "type": "NN",
+      "rung": 2,
+      "method": "DFT + CCSD(T) single points to test for a (submerged) barrier; capture-theory rate if barrierless",
+      "cost": 10.0,
+      "expected_gain_dex2": 0.4063,
+      "priority": 0.040631,
+      "targets": {
+        "1-C10H7CN": 0.398
+      },
+      "current_uncertainty_factor": 10.0,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "McGuire et al. 2021, Science 371, 1265 (network file: Byrne et al. 2024 Zenodo 10.5281/zenodo.13257329)",
+      "current_doi": "10.1126/science.abb7535"
+    },
+    {
+      "reaction_key": "umist:827",
+      "reaction": "H2 + CRP -> H2+ + e-",
+      "origin": "UMIST RATE22",
+      "type": "CP",
+      "rung": 4,
+      "method": "Storage-ring / afterglow measurement of rate and product branching (theory unreliable for these)",
+      "cost": 1000.0,
+      "expected_gain_dex2": 0.3599,
+      "priority": 0.00036,
+      "targets": {
+        "2-C10H7CN": 0.379
+      },
+      "current_uncertainty_factor": 2.0,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Prasad and Huntress 1980",
+      "current_doi": "10.1086/190665"
+    }
+  ],
+  "structural_questions": [
+    {
+      "species": "C5H5CN",
+      "log_diff": -9.834618496623893,
+      "question": "C5H5CN is underproduced by 10^9.8; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C2N + CH2CHCHCH2 -> C5H5CN + H",
+          0.5281230312621571
+        ],
+        [
+          "C5H5CNH+ + e- -> C5H5CN + H",
+          0.45462980166225897
+        ],
+        [
+          "CN + C5H6 -> C5H5CN + H",
+          0.01724716707558388
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + C5H5CN -> C5H5CNH+ + H2O",
+          0.4482764491798613
+        ],
+        [
+          "HCO+ + C5H5CN -> C5H5CNH+ + CO",
+          0.2831376797345704
+        ],
+        [
+          "H3+ + C5H5CN -> C5H5CNH+ + H2",
+          0.13308788140871014
+        ],
+        [
+          "H+ + C5H5CN -> C5H5+ + HCN",
+          0.06587801168611063
+        ]
+      ],
+      "upstream": [
+        {
+          "species": "C5H5CN",
+          "abundance": 1.4634621795230382e-20,
+          "main_route": "C2N + CH2CHCHCH2 -> C5H5CN + H",
+          "share": 0.5281230312621571
+        },
+        {
+          "species": "CH2CHCHCH2",
+          "abundance": 6.757817201655549e-18,
+          "main_route": "C4H7+ + e- -> CH2CHCHCH2 + H",
+          "share": 0.9996288617141965
+        },
+        {
+          "species": "C4H7+",
+          "abundance": 9.46326847785495e-19,
+          "main_route": "C2H4+ + C2H4 -> C4H7+ + H",
+          "share": 0.9971483638928484
+        },
+        {
+          "species": "C2H4+",
+          "abundance": 1.1000242345627884e-11,
+          "main_route": "H2 + C2H2+ -> C2H4+",
+          "share": 0.9992185808383285
+        }
+      ]
+    },
+    {
+      "species": "1-C10H7CN",
+      "log_diff": -8.649844377661573,
+      "question": "1-C10H7CN is underproduced by 10^8.6; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "1-C10H7CNH+ + e- -> 1-C10H7CN + H",
+          0.35667310653291506
+        ],
+        [
+          "C6H5 + HCCCHCHCN -> 1-C10H7CN + H",
+          0.32209014781581397
+        ],
+        [
+          "CN + C10H8 -> 1-C10H7CN + H",
+          0.3212367456512711
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + 1-C10H7CN -> 1-C10H7CNH+ + H2O",
+          0.39603567243624
+        ],
+        [
+          "HCO+ + 1-C10H7CN -> 1-C10H7CNH+ + CO",
+          0.24653584027015701
+        ],
+        [
+          "H3+ + 1-C10H7CN -> 1-C10H7CNH+ + H2",
+          0.12133848302975782
+        ],
+        [
+          "C+ + 1-C10H7CN -> C6H5+ + C2N + C4H2",
+          0.10735615914061312
+        ]
+      ],
+      "upstream": [
+        {
+          "species": "1-C10H7CN",
+          "abundance": 1.6460497662460723e-19,
+          "main_route": "C6H5 + HCCCHCHCN -> 1-C10H7CN + H",
+          "share": 0.32209014781581397
+        },
+        {
+          "species": "HCCCHCHCN",
+          "abundance": 2.570719473908409e-14,
+          "main_route": "CN + CH2CHCCH -> HCCCHCHCN + H",
+          "share": 0.40884539603748427
+        },
+        {
+          "species": "CH2CHCCH",
+          "abundance": 8.947383858420217e-13,
+          "main_route": "C2H + C2H4 -> CH2CHCCH + H",
+          "share": 0.6754966369308413
+        },
+        {
+          "species": "C2H4",
+          "abundance": 5.898754856475775e-11,
+          "main_route": "CH + CH4 -> C2H4 + H",
+          "share": 0.9025044791521855
+        }
+      ]
+    },
+    {
+      "species": "2-C10H7CN",
+      "log_diff": -8.988342399549882,
+      "question": "2-C10H7CN is underproduced by 10^9.0; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CN + C10H8 -> 2-C10H7CN + H",
+          0.6480245545495437
+        ],
+        [
+          "2-C10H7CNH+ + e- -> 2-C10H7CN + H",
+          0.3519754454504563
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + 2-C10H7CN -> 2-C10H7CNH+ + H2O",
+          0.39669132436944055
+        ],
+        [
+          "HCO+ + 2-C10H7CN -> 2-C10H7CNH+ + CO",
+          0.24692024798509413
+        ],
+        [
+          "H3+ + 2-C10H7CN -> 2-C10H7CNH+ + H2",
+          0.12150871886824016
+        ],
+        [
+          "C+ + 2-C10H7CN -> C6H5+ + C2N + C4H2",
+          0.10752487801218628
+        ]
+      ],
+      "upstream": [
+        {
+          "species": "2-C10H7CN",
+          "abundance": 7.241803183199597e-20,
+          "main_route": "CN + C10H8 -> 2-C10H7CN + H",
+          "share": 0.6480245545495437
+        },
+        {
+          "species": "C10H8",
+          "abundance": 9.647682416845178e-18,
+          "main_route": "C6H5 + CH2CHCCH -> C10H8 + H",
+          "share": 0.7046133324902113
+        },
+        {
+          "species": "CH2CHCCH",
+          "abundance": 8.947383858420217e-13,
+          "main_route": "C2H + C2H4 -> CH2CHCCH + H",
+          "share": 0.6754966369308413
+        },
+        {
+          "species": "C2H4",
+          "abundance": 5.898754856475775e-11,
+          "main_route": "CH + CH4 -> C2H4 + H",
+          "share": 0.9025044791521855
+        }
+      ]
+    },
+    {
+      "species": "c-C9H8",
+      "log_diff": -20.956168430475362,
+      "question": "c-C9H8 is underproduced by 10^21.0; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C9H9+ + e- -> c-C9H8 + H",
+          1.0
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + c-C9H8 -> C10H7 + H",
+          0.9884367331350536
+        ],
+        [
+          "H3O+ + c-C9H8 -> C9H9+ + H2O",
+          0.004345502363590237
+        ],
+        [
+          "HCO+ + c-C9H8 -> C9H9+ + CO",
+          0.002724994329762451
+        ],
+        [
+          "H3+ + c-C9H8 -> C9H9+ + H2",
+          0.001307410508498756
+        ]
+      ],
+      "upstream": [
+        {
+          "species": "c-C9H8",
+          "abundance": 1e-40,
+          "main_route": null,
+          "share": 0.0
+        }
+      ]
+    },
+    {
+      "species": "c-C9H7CN",
+      "log_diff": -19.32221929473392,
+      "question": "c-C9H7CN is underproduced by 10^19.3; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "c-C9H7CNH+ + e- -> c-C9H7CN + H",
+          0.9999313392392231
+        ],
+        [
+          "CN + c-C9H8 -> c-C9H7CN + H",
+          6.866076077695133e-05
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + c-C9H7CN -> c-C9H7CNH+ + H2O",
+          0.39027353199066234
+        ],
+        [
+          "HCO+ + c-C9H7CN -> c-C9H7CNH+ + CO",
+          0.24342143044898965
+        ],
+        [
+          "H3+ + c-C9H7CN -> c-C9H7CNH+ + H2",
+          0.1295092786019125
+        ],
+        [
+          "C+ + c-C9H7CN -> C5H5+ + C5H2 + CN",
+          0.02785849282926608
+        ]
+      ],
+      "upstream": [
+        {
+          "species": "c-C9H7CN",
+          "abundance": 1e-40,
+          "main_route": "CN + c-C9H8 -> c-C9H7CN + H",
+          "share": 6.866076077695133e-05
+        },
+        {
+          "species": "c-C9H8",
+          "abundance": 1e-40,
+          "main_route": null,
+          "share": 0.0
+        }
+      ]
+    }
+  ],
+  "timings": {
+    "model_s": 6.751900911331177,
+    "sensitivity_s": 362.5711624622345
+  }
+}

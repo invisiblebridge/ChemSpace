@@ -1,0 +1,2218 @@
+{
+  "iteration": 1,
+  "environment": {
+    "name": "TMC-1 (RATE22 dark cloud)",
+    "temperature": 10.0,
+    "n_H2": 10000.0,
+    "zeta": 1.3e-17,
+    "A_V": 10.0,
+    "G0": 1.0,
+    "albedo": 0.5,
+    "h2_grain_k0": 5.2e-17
+  },
+  "best_time_yr": 203391.7501372293,
+  "metrics": {
+    "D": 1.9272279224709015,
+    "D_red": 1.4108645192329414,
+    "N_R": 11,
+    "N_within_10": 56,
+    "n_detected": 132
+  },
+  "loop1_species": [
+    "OH",
+    "C2H",
+    "HNC",
+    "HCCN",
+    "HNCO",
+    "HCNO",
+    "CH2CHOH",
+    "HCS",
+    "HCS+",
+    "H2CS",
+    "C3N-",
+    "C4H2",
+    "C2H5CN",
+    "CH2CHCHO",
+    "C2S",
+    "HSCN",
+    "HNCS",
+    "C5H2",
+    "H2CCCS",
+    "HC5NH+",
+    "C6H4",
+    "HC5O",
+    "HC4S",
+    "H2CCCHC4H",
+    "C7N-",
+    "HC7N",
+    "HC7NH+",
+    "C6H5CCH",
+    "CH3C7N",
+    "C10H",
+    "HC9N"
+  ],
+  "loop2_species": [
+    "NH3",
+    "HCN",
+    "HCO",
+    "CH3OH",
+    "H2S",
+    "CH2CCH",
+    "CH3CCH",
+    "CH2CN",
+    "HCCO",
+    "CH3CN",
+    "CH3CHCH2",
+    "CH3CHO",
+    "CH3OCH3",
+    "C2H5OH",
+    "NS",
+    "CH2CHCCH",
+    "HC3O",
+    "CH2CHCN",
+    "NCCNH+",
+    "HCCCHO",
+    "HC2S+",
+    "CH3COCH3",
+    "H2CCS",
+    "HCOOCH3",
+    "SO2",
+    "CH3C4H",
+    "H2CCCHCCH",
+    "HCCCH2CN",
+    "H2CCCHCN",
+    "C5H6",
+    "CH3CHCHCN",
+    "HCSCN",
+    "C5O",
+    "H2CCHC3N",
+    "HCCCHCHCN",
+    "C4S",
+    "CH3C6H",
+    "H2CCCHC3N",
+    "C5H5CCH",
+    "C5H4CCH2",
+    "C5H5CN",
+    "HC7O",
+    "C6H5CN",
+    "C10H-",
+    "HC11N"
+  ],
+  "consistent_species": [],
+  "missing_species": [
+    "c-C5H",
+    "c-C3HCCH"
+  ],
+  "proposals": [
+    {
+      "reaction_index": 3447,
+      "reaction": "H3+ + C -> CH+ + H2",
+      "type": "IN",
+      "rung": 1,
+      "method": "Capture theory (Langevin / ADO / SACM with dipole from rate22_dipole.specs), then check product branching with DFT",
+      "cost": 1.0,
+      "expected_gain_dex2": 0.9582,
+      "priority": 0.958181,
+      "targets": {
+        "C2H5CN": 0.535,
+        "CH3CHCH2": 0.376,
+        "CH3OCH3": 0.451,
+        "CH3COCH3": 0.393,
+        "CH3C4H": 0.392,
+        "C5H6": 0.388,
+        "CH3C6H": 0.384,
+        "C5H5CN": 0.434
+      },
+      "current_uncertainty_factor": 2.0,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Prasad and Huntress 1980",
+      "current_doi": "10.1086/190665"
+    },
+    {
+      "reaction_index": 7545,
+      "reaction": "O + C2H -> CO + CH",
+      "type": "NN",
+      "rung": 2,
+      "method": "DFT + CCSD(T) single points to test for a (submerged) barrier; capture-theory rate if barrierless",
+      "cost": 10.0,
+      "expected_gain_dex2": 3.511,
+      "priority": 0.3511,
+      "targets": {
+        "C2H": -0.929,
+        "HC5NH+": -0.488,
+        "HC5O": -0.446,
+        "HC7N": -0.366,
+        "HC7NH+": -0.381,
+        "C6H5CCH": -0.725,
+        "HC9N": -0.369,
+        "HCCO": -0.409,
+        "CH2CHCCH": -0.501,
+        "CH3C4H": -0.405,
+        "H2CCCHCCH": -0.421,
+        "C5O": -0.414,
+        "H2CCHC3N": -0.481,
+        "HCCCHCHCN": -0.427,
+        "C4S": -0.437,
+        "CH3C6H": -0.434,
+        "H2CCCHC3N": -0.386,
+        "C5H5CCH": -0.422,
+        "C5H4CCH2": -0.375,
+        "HC7O": -0.367,
+        "HC11N": -0.438
+      },
+      "current_uncertainty_factor": 10.0,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Wakelam V et al, ApJS, 199, 21 (2012)",
+      "current_doi": "10.1088/0067-0049/199/1/21"
+    },
+    {
+      "reaction_index": 7548,
+      "reaction": "O + C2S -> CO + CS",
+      "type": "NN",
+      "rung": 2,
+      "method": "DFT + CCSD(T) single points to test for a (submerged) barrier; capture-theory rate if barrierless",
+      "cost": 10.0,
+      "expected_gain_dex2": 1.1929,
+      "priority": 0.11929,
+      "targets": {
+        "C2S": -0.895
+      },
+      "current_uncertainty_factor": 10.0,
+      "current_provenance": "calculated",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Loisson, J-C et al, MNRAS, 421, 1476 (2012)",
+      "current_doi": "10.1111/j.1365-2966.2012.20412.x"
+    },
+    {
+      "reaction_index": 2997,
+      "reaction": "CH4 + C6H2+ -> CH3C6H2+ + H",
+      "type": "IN",
+      "rung": 1,
+      "method": "Capture theory (Langevin / ADO / SACM with dipole from rate22_dipole.specs), then check product branching with DFT",
+      "cost": 1.0,
+      "expected_gain_dex2": 0.0731,
+      "priority": 0.073074,
+      "targets": {
+        "CH3C6H": 0.369
+      },
+      "current_uncertainty_factor": 2.0,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Herbst & Leung, ApJS, 69, 271 (1989) - BR 50%",
+      "current_doi": "10.1086/191314"
+    },
+    {
+      "reaction_index": 7932,
+      "reaction": "C + CH2CHCN -> CH2C3N + H",
+      "type": "NN",
+      "rung": 2,
+      "method": "DFT + CCSD(T) single points to test for a (submerged) barrier; capture-theory rate if barrierless",
+      "cost": 10.0,
+      "expected_gain_dex2": 0.2277,
+      "priority": 0.022768,
+      "targets": {
+        "CH2CHCN": -0.597
+      },
+      "current_uncertainty_factor": 10.0,
+      "current_provenance": "estimated",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Cabezas et al A&A, 654, L9 (2021)",
+      "current_doi": "10.1051/0004-6361/202142156"
+    },
+    {
+      "reaction_index": 7960,
+      "reaction": "CH + CH2CHCHCH2 -> C5H6 + H",
+      "type": "NN",
+      "rung": 2,
+      "method": "DFT + CCSD(T) single points to test for a (submerged) barrier; capture-theory rate if barrierless",
+      "cost": 10.0,
+      "expected_gain_dex2": 0.2106,
+      "priority": 0.021063,
+      "targets": {
+        "C5H6": 0.385
+      },
+      "current_uncertainty_factor": 10.0,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Cernicharo J et al, A&A, 663, L9 (2022)",
+      "current_doi": "10.1051/0004-6361/202244399"
+    },
+    {
+      "reaction_index": 8631,
+      "reaction": "H2 + C -> CH2",
+      "type": "RA",
+      "rung": 3,
+      "method": "Statistical (RRKM / phase-space) radiative association or associative detachment rate on a CCSD(T)-F12 surface",
+      "cost": 100.0,
+      "expected_gain_dex2": 1.6219,
+      "priority": 0.016219,
+      "targets": {
+        "HCNO": 0.53,
+        "NH3": 0.559,
+        "CH3OH": 0.425,
+        "H2S": 0.462,
+        "CH2CN": -0.43,
+        "CH3CHCH2": 0.362,
+        "CH2CHCCH": 0.379,
+        "SO2": 0.564,
+        "C5H6": 0.383,
+        "CH3CHCHCN": 0.389,
+        "H2CCHC3N": 0.372,
+        "HCCCHCHCN": 0.43,
+        "C5H5CN": 0.375
+      },
+      "current_uncertainty_factor": 2.0,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Prasad and Huntress 1980",
+      "current_doi": "10.1086/190665"
+    },
+    {
+      "reaction_index": 8042,
+      "reaction": "N + HC4S -> HCN + C3S",
+      "type": "NN",
+      "rung": 2,
+      "method": "DFT + CCSD(T) single points to test for a (submerged) barrier; capture-theory rate if barrierless",
+      "cost": 10.0,
+      "expected_gain_dex2": 0.1594,
+      "priority": 0.015942,
+      "targets": {
+        "HC4S": -0.475
+      },
+      "current_uncertainty_factor": 2.0,
+      "current_provenance": "estimated",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Millar",
+      "current_doi": "10.1051/0004-6361/202346908"
+    },
+    {
+      "reaction_index": 7609,
+      "reaction": "O + HCS -> HS + CO",
+      "type": "NN",
+      "rung": 2,
+      "method": "DFT + CCSD(T) single points to test for a (submerged) barrier; capture-theory rate if barrierless",
+      "cost": 10.0,
+      "expected_gain_dex2": 0.1164,
+      "priority": 0.011644,
+      "targets": {
+        "HCS": -0.461
+      },
+      "current_uncertainty_factor": 10.0,
+      "current_provenance": "calculated",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Loisson, J-C et al, MNRAS, 421, 1476 (2012)",
+      "current_doi": "10.1111/j.1365-2966.2012.20412.x"
+    },
+    {
+      "reaction_index": 8014,
+      "reaction": "OH + C2H -> HCCO + H",
+      "type": "NN",
+      "rung": 2,
+      "method": "DFT + CCSD(T) single points to test for a (submerged) barrier; capture-theory rate if barrierless",
+      "cost": 10.0,
+      "expected_gain_dex2": 0.1021,
+      "priority": 0.010212,
+      "targets": {
+        "HCCO": 0.433
+      },
+      "current_uncertainty_factor": 10.0,
+      "current_provenance": "estimated",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Wakelam et al MNRAS, 453, L48 (2015)",
+      "current_doi": "10.1093/mnrasl/slv097"
+    },
+    {
+      "reaction_index": 7912,
+      "reaction": "S + CH2CCH -> H2CCCS + H",
+      "type": "NN",
+      "rung": 2,
+      "method": "DFT + CCSD(T) single points to test for a (submerged) barrier; capture-theory rate if barrierless",
+      "cost": 10.0,
+      "expected_gain_dex2": 0.0921,
+      "priority": 0.009206,
+      "targets": {
+        "H2CCCS": 0.36
+      },
+      "current_uncertainty_factor": 2.0,
+      "current_provenance": "calculated",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Vidal et al (2017)- my rate",
+      "current_doi": "10.1093/mnras/stx828"
+    },
+    {
+      "reaction_index": 7203,
+      "reaction": "CH2 + S -> HCS + H",
+      "type": "NN",
+      "rung": 2,
+      "method": "DFT + CCSD(T) single points to test for a (submerged) barrier; capture-theory rate if barrierless",
+      "cost": 10.0,
+      "expected_gain_dex2": 0.076,
+      "priority": 0.007601,
+      "targets": {
+        "HCS": 0.373
+      },
+      "current_uncertainty_factor": 2.0,
+      "current_provenance": "calculated",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Vidal et al (2017)",
+      "current_doi": "10.1093/mnras/stx828"
+    },
+    {
+      "reaction_index": 7906,
+      "reaction": "S + C2H3 -> H2CCS + H",
+      "type": "NN",
+      "rung": 2,
+      "method": "DFT + CCSD(T) single points to test for a (submerged) barrier; capture-theory rate if barrierless",
+      "cost": 10.0,
+      "expected_gain_dex2": 0.0661,
+      "priority": 0.006612,
+      "targets": {
+        "H2CCS": 0.508
+      },
+      "current_uncertainty_factor": 2.0,
+      "current_provenance": "calculated",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Vidal et al (2017)",
+      "current_doi": "10.1093/mnras/stx828"
+    },
+    {
+      "reaction_index": 8038,
+      "reaction": "H2CO + C2H3 -> CH2CHCHO + H",
+      "type": "NN",
+      "rung": 3,
+      "method": "CCSD(T)-F12 barrier + TST with tunnelling (instanton if H-transfer) at 10 K; branching via master equation",
+      "cost": 100.0,
+      "expected_gain_dex2": 0.6004,
+      "priority": 0.006004,
+      "targets": {
+        "CH2CHCHO": 0.633
+      },
+      "current_uncertainty_factor": 10.0,
+      "current_provenance": "calculated",
+      "used_outside_validated_T_range": true,
+      "current_reference": "Xie H B et al JPC A, 109, 8419 (2005)",
+      "current_doi": "10.1021/jp052375i"
+    },
+    {
+      "reaction_index": 827,
+      "reaction": "H2 + CRP -> H2+ + e-",
+      "type": "CP",
+      "rung": 4,
+      "method": "Storage-ring / afterglow measurement of rate and product branching (theory unreliable for these)",
+      "cost": 1000.0,
+      "expected_gain_dex2": 5.455,
+      "priority": 0.005455,
+      "targets": {
+        "OH": 0.512,
+        "HNC": -0.631,
+        "HCCN": -0.631,
+        "CH2CHOH": 0.49,
+        "HCS": -0.381,
+        "H2CS": 0.633,
+        "C4H2": 0.604,
+        "C2H5CN": 0.377,
+        "C5H2": 0.648,
+        "H2CCCS": 0.476,
+        "C6H4": 0.397,
+        "HC4S": 0.506,
+        "C10H": 0.471,
+        "HCN": -0.668,
+        "HCO": -0.612,
+        "CH3OH": 0.586,
+        "H2S": 0.57,
+        "CH3CCH": 0.643,
+        "CH3CN": -0.477,
+        "CH3CHCH2": 0.613,
+        "CH3CHO": 0.456,
+        "C2H5OH": 0.491,
+        "CH2CHCCH": 0.519,
+        "HC2S+": 0.378,
+        "H2CCS": 0.542,
+        "SO2": 0.475,
+        "CH3C4H": 0.409,
+        "H2CCCHCCH": 0.413,
+        "C5H6": 0.503,
+        "CH3CHCHCN": 0.386,
+        "H2CCCHC3N": 0.378,
+        "C5H5CCH": 0.497,
+        "C5H4CCH2": 0.603,
+        "C5H5CN": 0.389,
+        "C10H-": 0.48
+      },
+      "current_uncertainty_factor": 2.0,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Prasad and Huntress 1980",
+      "current_doi": "10.1086/190665"
+    }
+  ],
+  "structural_questions": [
+    {
+      "species": "NH3",
+      "log_diff": -2.836644069265329,
+      "question": "NH3 is underproduced by 10^2.8; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "NH4+ + e- -> NH3 + H",
+          0.9994912379592129
+        ],
+        [
+          "NH4+ + C3S -> HC3S+ + NH3",
+          0.00032762734669451125
+        ],
+        [
+          "C4- + NH4+ -> C4 + NH3 + H",
+          3.3446150134425784e-05
+        ],
+        [
+          "C5- + NH4+ -> C5 + NH3 + H",
+          2.379492214981666e-05
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + NH3 -> H2NC + H",
+          0.4940877690388285
+        ],
+        [
+          "C + NH3 -> H2CN + H",
+          0.4940877690388285
+        ],
+        [
+          "NH3 + H3O+ -> NH4+ + H2O",
+          0.002687452008986974
+        ],
+        [
+          "NH3 + S+ -> S + NH3+",
+          0.0023543440625292543
+        ]
+      ]
+    },
+    {
+      "species": "HCN",
+      "log_diff": 1.8069515791778392,
+      "question": "HCN is overproduced by 10^1.8; rate uncertainties cannot explain it. Search for missing destruction channels, wrong product branching, or grain-surface depletion not in a gas-phase model.",
+      "producers": [
+        [
+          "HCNH+ + e- -> HCN + H",
+          0.5458674154762965
+        ],
+        [
+          "N + HCO -> HCN + O",
+          0.23202998470872666
+        ],
+        [
+          "N + CH2 -> HCN + H",
+          0.1534515902049169
+        ],
+        [
+          "H2O + CNC+ -> HCO+ + HCN",
+          0.01763763919597582
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + HCN -> HCNH+ + H2O",
+          0.4361412832036032
+        ],
+        [
+          "HCN + HCO+ -> HCNH+ + CO",
+          0.26592807323420486
+        ],
+        [
+          "H3+ + HCN -> HCNH+ + H2",
+          0.11876695923772368
+        ],
+        [
+          "C+ + HCN -> CNC+ + H",
+          0.07823438944789778
+        ]
+      ]
+    },
+    {
+      "species": "HCO",
+      "log_diff": 1.2583655567872916,
+      "question": "HCO is overproduced by 10^1.3; rate uncertainties cannot explain it. Search for missing destruction channels, wrong product branching, or grain-surface depletion not in a gas-phase model.",
+      "producers": [
+        [
+          "CH2 + O -> HCO + H",
+          0.962111533067077
+        ],
+        [
+          "H2COH+ + e- -> HCO + H + H",
+          0.01367307213923163
+        ],
+        [
+          "H2CO+ + e- -> HCO + H",
+          0.00459440883773098
+        ],
+        [
+          "O + HCCS -> HCO + CS",
+          0.004187980462292415
+        ]
+      ],
+      "destroyers": [
+        [
+          "H + HCO -> CO + H2",
+          0.20968423896322053
+        ],
+        [
+          "O + HCO -> CO2 + H",
+          0.1891971095553658
+        ],
+        [
+          "O + HCO -> CO + OH",
+          0.1891971095553658
+        ],
+        [
+          "N + HCO -> HCN + O",
+          0.18264104678283122
+        ]
+      ]
+    },
+    {
+      "species": "CH3OH",
+      "log_diff": -6.30645536778291,
+      "question": "CH3OH is underproduced by 10^6.3; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CH3OH2+ + e- -> CH3OH + H",
+          0.7374217933645454
+        ],
+        [
+          "H3+ + CH3CHO -> CH3+ + CH3OH",
+          0.26166135683279906
+        ],
+        [
+          "H2COOCH3+ + e- -> CH3OH + HCO",
+          0.0005907118739857879
+        ],
+        [
+          "CH3OH2+ + HCOOH -> HCOOH2+ + CH3OH",
+          0.00019394822221755167
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + CH3OH -> CH3 + HCO",
+          0.9906226926321545
+        ],
+        [
+          "H3O+ + CH3OH -> CH3OH2+ + H2O",
+          0.0034399247277301787
+        ],
+        [
+          "HCO+ + CH3OH -> CH3OH2+ + CO",
+          0.0027767167983844287
+        ],
+        [
+          "H3+ + CH3OH -> CH3+ + H2O + H2",
+          0.0006521535438482985
+        ]
+      ]
+    },
+    {
+      "species": "H2S",
+      "log_diff": -2.6237728793091613,
+      "question": "H2S is underproduced by 10^2.6; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "H3S+ + e- -> H2S + H",
+          0.5666707927102156
+        ],
+        [
+          "S + H2S+ -> H2S + S+",
+          0.21319682033349618
+        ],
+        [
+          "HCN + H3S+ -> H2S + HCNH+",
+          0.11195344712152105
+        ],
+        [
+          "HNC + H3S+ -> H2S + HCNH+",
+          0.08795896302911589
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + H2S -> HCS + H",
+          0.9886013613446699
+        ],
+        [
+          "H3O+ + H2S -> H3S+ + H2O",
+          0.003526349690799552
+        ],
+        [
+          "HCO+ + H2S -> H3S+ + CO",
+          0.0022194770126425516
+        ],
+        [
+          "S+ + H2S -> S2+ + H2",
+          0.0014655923501126487
+        ]
+      ]
+    },
+    {
+      "species": "CH2CCH",
+      "log_diff": -2.5767207775512606,
+      "question": "CH2CCH is underproduced by 10^2.6; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C + C2H4 -> CH2CCH + H",
+          0.9894001840784956
+        ],
+        [
+          "C2 + CH4 -> CH2CCH + H",
+          0.007666927376515139
+        ],
+        [
+          "C3H5+ + e- -> CH2CCH + H2",
+          0.0010384967879063572
+        ],
+        [
+          "C4- + H2CCCH+ -> C4 + CH2CCH",
+          0.00046869022790000015
+        ]
+      ],
+      "destroyers": [
+        [
+          "O + CH2CCH -> HCCCHO + H",
+          0.6526688469286684
+        ],
+        [
+          "N + CH2CCH -> HC3N + H2",
+          0.14824765892004604
+        ],
+        [
+          "C + CH2CCH -> C4H2 + H",
+          0.10191446822435128
+        ],
+        [
+          "H + CH2CCH -> CH3CCH",
+          0.039619117845957424
+        ]
+      ]
+    },
+    {
+      "species": "CH3CCH",
+      "log_diff": -3.6658021968606405,
+      "question": "CH3CCH is underproduced by 10^3.7; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "H + CH2CCH -> CH3CCH",
+          0.9721501977813434
+        ],
+        [
+          "C3H5+ + e- -> CH3CCH + H",
+          0.025479053766678618
+        ],
+        [
+          "C + C2H5 -> CH3CCH + H",
+          0.0019018317697771588
+        ],
+        [
+          "CH + C2H4 -> CH3CCH + H",
+          0.00034309511323382533
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + CH3CCH -> C4H3 + H",
+          0.8460209673178302
+        ],
+        [
+          "C + CH3CCH -> C4H2 + H2",
+          0.14929781776197001
+        ],
+        [
+          "H3O+ + CH3CCH -> C3H5+ + H2O",
+          0.0020657792796801204
+        ],
+        [
+          "HCO+ + CH3CCH -> C3H5+ + CO",
+          0.000634748998532631
+        ]
+      ]
+    },
+    {
+      "species": "CH2CN",
+      "log_diff": -3.373286471896872,
+      "question": "CH2CN is underproduced by 10^3.4; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "N + C2H3 -> CH2CN + H",
+          0.9335624813886986
+        ],
+        [
+          "C2H5CNH+ + e- -> CH3 + CH2CN + H",
+          0.049966226509438355
+        ],
+        [
+          "CO + CH3CN+ -> CH2CN + HCO+",
+          0.015313737827046238
+        ],
+        [
+          "CH3CN+ + e- -> CH2CN + H",
+          0.001054276753972435
+        ]
+      ],
+      "destroyers": [
+        [
+          "O + CH2CN -> HCOCN + H",
+          0.7940095340054811
+        ],
+        [
+          "C + CH2CN -> HC3N + H",
+          0.12398486583821522
+        ],
+        [
+          "N + CH2CN -> H2CN + CN",
+          0.07587021724746754
+        ],
+        [
+          "S + CH2CN -> HCSCN + H",
+          0.005266912874158041
+        ]
+      ]
+    },
+    {
+      "species": "HCCO",
+      "log_diff": -2.84334527636593,
+      "question": "HCCO is underproduced by 10^2.8; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "OH + C2H -> HCCO + H",
+          0.7941338891667394
+        ],
+        [
+          "H2CCO+ + e- -> HCCO + H",
+          0.12805263701797362
+        ],
+        [
+          "C2H + O2 -> HCCO + O",
+          0.07781347381528704
+        ]
+      ],
+      "destroyers": [
+        [
+          "O + HCCO -> CO + CO + H",
+          0.6624686044614664
+        ],
+        [
+          "H + HCCO -> CH2 + CO",
+          0.3365100468478341
+        ],
+        [
+          "H3O+ + HCCO -> H2CCO+ + H2O",
+          0.00051888960270902
+        ],
+        [
+          "HCO+ + HCCO -> H2CCO+ + CO",
+          0.00033792787651393047
+        ]
+      ]
+    },
+    {
+      "species": "CH3CN",
+      "log_diff": 1.887837928768891,
+      "question": "CH3CN is overproduced by 10^1.9; rate uncertainties cannot explain it. Search for missing destruction channels, wrong product branching, or grain-surface depletion not in a gas-phase model.",
+      "producers": [
+        [
+          "CH3CNH+ + e- -> CH3CN + H",
+          0.9999999719374774
+        ],
+        [
+          "CH3 + CN- -> CH3CN + e-",
+          2.804243979283201e-08
+        ],
+        [
+          "CH3 + CN -> CH3CN",
+          2.0082828810204945e-11
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + CH3CN -> CH3CNH+ + H2O",
+          0.351542160480715
+        ],
+        [
+          "HCO+ + CH3CN -> CH3CNH+ + CO",
+          0.2292040614278706
+        ],
+        [
+          "H3+ + CH3CN -> CH3CNH+ + H2",
+          0.10033117000898618
+        ],
+        [
+          "C+ + CH3CN -> C2H3+ + CN",
+          0.09210007628400908
+        ]
+      ]
+    },
+    {
+      "species": "CH3CHCH2",
+      "log_diff": -12.731575407062806,
+      "question": "CH3CHCH2 is underproduced by 10^12.7; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CH2CHCHCH2 + CRPHOT -> CH3CHCH2 + C",
+          0.8835977675211654
+        ],
+        [
+          "CH + CH3CH3 -> CH3CHCH2 + H",
+          0.09972315274845862
+        ],
+        [
+          "C3H7+ + e- -> CH3CHCH2 + H",
+          0.012115432153581112
+        ],
+        [
+          "CH2CHCHCH2 + PHOTON -> CH3CHCH2 + C",
+          0.0045210941490241305
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + CH3CHCH2 -> C4H3 + H + H2",
+          0.9985540149591325
+        ],
+        [
+          "H3O+ + CH3CHCH2 -> C3H7+ + H2O",
+          0.00038210501567048795
+        ],
+        [
+          "CN + CH3CHCH2 -> CH2CHCN + CH3",
+          0.0002118440065017902
+        ],
+        [
+          "CH + CH3CHCH2 -> CH2CHCHCH2 + H",
+          0.00015359461148146933
+        ]
+      ]
+    },
+    {
+      "species": "CH3CHO",
+      "log_diff": -2.15794944544416,
+      "question": "CH3CHO is underproduced by 10^2.2; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "O + C2H5 -> CH3CHO + H",
+          0.42756670097817234
+        ],
+        [
+          "CH3CHOH+ + e- -> CH3CHO + H",
+          0.3764359843254305
+        ],
+        [
+          "CH2CHOH2+ + e- -> CH3CHO + H",
+          0.19571103714979457
+        ],
+        [
+          "C2H5OH+ + e- -> CH3CHO + H2",
+          0.0002076981920954124
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + CH3CHO -> CH3CHOH+ + H2O",
+          0.39031923151118786
+        ],
+        [
+          "HCO+ + CH3CHO -> CH3CHOH+ + CO",
+          0.27552135080550305
+        ],
+        [
+          "CN + CH3CHO -> CH3 + HCOCN",
+          0.04172514519722304
+        ],
+        [
+          "C+ + CH3CHO -> CH3CHO+ + C",
+          0.035760296557506364
+        ]
+      ]
+    },
+    {
+      "species": "CH3OCH3",
+      "log_diff": -8.355059113965513,
+      "question": "CH3OCH3 is underproduced by 10^8.4; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CH3 + CH3O -> CH3OCH3",
+          0.8412737504747083
+        ],
+        [
+          "CH3OCH4+ + e- -> CH3OCH3 + H",
+          0.15872624952529166
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + CH3OCH3 -> CH3OCH4+ + H2O",
+          0.48149576945698047
+        ],
+        [
+          "HCO+ + CH3OCH3 -> CH3OCH4+ + CO",
+          0.279902578283416
+        ],
+        [
+          "C+ + CH3OCH3 -> CH3OCH3+ + C",
+          0.07842438299224842
+        ],
+        [
+          "H3+ + CH3OCH3 -> H2COH+ + CH4 + H2",
+          0.04100796657017983
+        ]
+      ]
+    },
+    {
+      "species": "C2H5OH",
+      "log_diff": -3.4264275400881785,
+      "question": "C2H5OH is underproduced by 10^3.4; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C2H5OH2+ + e- -> C2H5OH + H",
+          0.9998390301787122
+        ],
+        [
+          "H3+ + CH3COCH3 -> CH3+ + C2H5OH",
+          0.0001457053161670715
+        ],
+        [
+          "NH3 + C2H5OH2+ -> NH4+ + C2H5OH",
+          1.526450512062854e-05
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + C2H5OH -> C2H5OH2+ + H2O",
+          0.4685364724770728
+        ],
+        [
+          "HCO+ + C2H5OH -> C2H5OH2+ + CO",
+          0.2751483708351181
+        ],
+        [
+          "C+ + C2H5OH -> C2H5OH+ + C",
+          0.055191098047858905
+        ],
+        [
+          "C+ + C2H5OH -> H2COH+ + C2H3",
+          0.055191098047858905
+        ]
+      ]
+    },
+    {
+      "species": "NS",
+      "log_diff": -1.3940044780563399,
+      "question": "NS is underproduced by 10^1.4; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "O + NCS -> CO + NS",
+          0.5804780634301724
+        ],
+        [
+          "N + HS -> NS + H",
+          0.38444478582111297
+        ],
+        [
+          "NH + S -> NS + H",
+          0.034585471285272215
+        ],
+        [
+          "HNS+ + e- -> NS + H",
+          0.0004060658069210716
+        ]
+      ],
+      "destroyers": [
+        [
+          "O + NS -> S + NO",
+          0.462857569079611
+        ],
+        [
+          "N + NS -> S + N2",
+          0.30342149999268175
+        ],
+        [
+          "C + NS -> S + CN",
+          0.18681897679657183
+        ],
+        [
+          "O + NS -> SO + N",
+          0.04628575690796109
+        ]
+      ]
+    },
+    {
+      "species": "CH2CHCCH",
+      "log_diff": -3.127478599304966,
+      "question": "CH2CHCCH is underproduced by 10^3.1; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C2H + C2H4 -> CH2CHCCH + H",
+          0.6754915899792682
+        ],
+        [
+          "CH + CH3CCH -> CH2CHCCH + H",
+          0.23628966849671998
+        ],
+        [
+          "CH2CHCCH2+ + e- -> CH2CHCCH + H",
+          0.08821869930103485
+        ],
+        [
+          "C2 + CH3CH3 -> CH2CHCCH + H + H",
+          4.2220521443076914e-08
+        ]
+      ],
+      "destroyers": [
+        [
+          "HCO+ + CH2CHCCH -> CH2CHCCH2+ + CO",
+          0.25266829833156723
+        ],
+        [
+          "CN + CH2CHCCH -> HCCCHCHCN + H",
+          0.219255015404622
+        ],
+        [
+          "CN + CH2CHCCH -> H2CCHC3N + H",
+          0.219255015404622
+        ],
+        [
+          "C+ + CH2CHCCH -> C3H3+ + C2H",
+          0.07433344592919378
+        ]
+      ]
+    },
+    {
+      "species": "HC3O",
+      "log_diff": 1.6918736500707114,
+      "question": "HC3O is overproduced by 10^1.7; rate uncertainties cannot explain it. Search for missing destruction channels, wrong product branching, or grain-surface depletion not in a gas-phase model.",
+      "producers": [
+        [
+          "O + C3H- -> HC3O + e-",
+          0.7430895328782899
+        ],
+        [
+          "H2C3OH+ + e- -> HC3O + H + H",
+          0.2569104671217101
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + HC3O -> HC3OH+ + H2O",
+          0.40780007275061575
+        ],
+        [
+          "HCO+ + HC3O -> HC3OH+ + CO",
+          0.26300759144594227
+        ],
+        [
+          "H3+ + HC3O -> HC3OH+ + H2",
+          0.11532805845273253
+        ],
+        [
+          "H+ + HC3O -> HC3O+ + H",
+          0.05655849101068196
+        ]
+      ]
+    },
+    {
+      "species": "CH2CHCN",
+      "log_diff": -3.984083147987519,
+      "question": "CH2CHCN is underproduced by 10^4.0; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CH2CHCNH+ + e- -> CH2CHCN + H",
+          0.82498324902395
+        ],
+        [
+          "CN + C2H4 -> CH2CHCN + H",
+          0.15719902595108373
+        ],
+        [
+          "CH3 + HCCN -> CH2CHCN + H",
+          0.017816473791675187
+        ],
+        [
+          "NH3 + CH2CHCNH+ -> NH4+ + CH2CHCN",
+          1.2512247498197175e-06
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + CH2CHCN -> CH2C3N + H",
+          0.9630657949235067
+        ],
+        [
+          "HCO+ + CH2CHCN -> CH2CHCNH+ + CO",
+          0.011824246527969918
+        ],
+        [
+          "HCNH+ + CH2CHCN -> CH2CHCNH+ + HCN",
+          0.006006211790918433
+        ],
+        [
+          "HCNH+ + CH2CHCN -> CH2CHCNH+ + HNC",
+          0.006006211790918433
+        ]
+      ]
+    },
+    {
+      "species": "NCCNH+",
+      "log_diff": -2.3327839170785203,
+      "question": "NCCNH+ is underproduced by 10^2.3; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "HCO+ + NCCN -> NCCNH+ + CO",
+          0.7206689640894257
+        ],
+        [
+          "H3+ + NCCN -> NCCNH+ + H2",
+          0.2653130571487511
+        ],
+        [
+          "N2H+ + NCCN -> NCCNH+ + N2",
+          0.007710968132894579
+        ],
+        [
+          "C2H3+ + NCCN -> NCCNH+ + C2H2",
+          0.004301855464017596
+        ]
+      ],
+      "destroyers": [
+        [
+          "NCCNH+ + e- -> NCCN + H",
+          0.4355660200442797
+        ],
+        [
+          "NCCNH+ + e- -> HNC + CN",
+          0.4355660200442797
+        ],
+        [
+          "H2O + NCCNH+ -> H3O+ + NCCN",
+          0.06692450489333555
+        ],
+        [
+          "HCN + NCCNH+ -> HCNH+ + NCCN",
+          0.06193679371196913
+        ]
+      ]
+    },
+    {
+      "species": "HCCCHO",
+      "log_diff": 1.8480100674136803,
+      "question": "HCCCHO is overproduced by 10^1.8; rate uncertainties cannot explain it. Search for missing destruction channels, wrong product branching, or grain-surface depletion not in a gas-phase model.",
+      "producers": [
+        [
+          "O + CH2CCH -> HCCCHO + H",
+          0.5491062228592859
+        ],
+        [
+          "HCCCHOH+ + e- -> HCCCHO + H",
+          0.4463842327816574
+        ],
+        [
+          "C2H + H2CO -> HCCCHO + H",
+          0.0044617717500434724
+        ],
+        [
+          "C6H- + HCCCHOH+ -> HCCCHO + C6H + H",
+          1.95835622376551e-05
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + HCCCHO -> HCCCHOH+ + H2O",
+          0.4330160515939689
+        ],
+        [
+          "HCO+ + HCCCHO -> HCCCHOH+ + CO",
+          0.2796614933725937
+        ],
+        [
+          "H3+ + HCCCHO -> HCCCHOH+ + H2",
+          0.12297300786750125
+        ],
+        [
+          "C+ + HCCCHO -> HCO+ + C3H",
+          0.11379118558322905
+        ]
+      ]
+    },
+    {
+      "species": "HC2S+",
+      "log_diff": -2.045784934956236,
+      "question": "HC2S+ is underproduced by 10^2.0; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C2H3+ + S -> HC2S+ + H2",
+          0.7190982813055522
+        ],
+        [
+          "H2 + C2S+ -> HC2S+ + H",
+          0.17708713912962995
+        ],
+        [
+          "C2H2 + S+ -> HC2S+ + H",
+          0.05824810004068529
+        ],
+        [
+          "C2H2+ + S -> HC2S+ + H",
+          0.03057758307537356
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + HC2S+ -> C3S+ + H",
+          0.5524924193876297
+        ],
+        [
+          "HC2S+ + e- -> C2S + H",
+          0.22358648124304803
+        ],
+        [
+          "HC2S+ + e- -> CS + CH",
+          0.22358648124304803
+        ],
+        [
+          "HC2S+ + C3S -> HC3S+ + C2S",
+          0.00015338809531766117
+        ]
+      ]
+    },
+    {
+      "species": "CH3COCH3",
+      "log_diff": -4.911299570315437,
+      "question": "CH3COCH3 is underproduced by 10^4.9; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CH3COCH4+ + e- -> CH3COCH3 + H",
+          1.0
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + CH3COCH3 -> CH3COCH4+ + H2O",
+          0.4198943690570877
+        ],
+        [
+          "HCO+ + CH3COCH3 -> CH3COCH4+ + CO",
+          0.21726916757669185
+        ],
+        [
+          "C+ + CH3COCH3 -> CH3COCH3+ + C",
+          0.09824624119795687
+        ],
+        [
+          "C+ + CH3COCH3 -> CH3CO+ + C2H3",
+          0.09824624119795687
+        ]
+      ]
+    },
+    {
+      "species": "H2CCS",
+      "log_diff": -3.6999865980570354,
+      "question": "H2CCS is underproduced by 10^3.7; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "S + C2H3 -> H2CCS + H",
+          0.9989512896078087
+        ],
+        [
+          "H3C2S+ + e- -> H2CCS + H",
+          0.0010486355746482624
+        ],
+        [
+          "C6H- + H3C2S+ -> H2CCS + C6H + H",
+          3.0670169378179876e-08
+        ],
+        [
+          "C4H- + H3C2S+ -> H2CCS + C4H + H",
+          1.7279994493840168e-08
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + H2CCS -> HC3S + H",
+          0.3320599692068348
+        ],
+        [
+          "C + H2CCS -> CS + C2H2",
+          0.3320599692068348
+        ],
+        [
+          "C + H2CCS -> C3S + H2",
+          0.3320599692068348
+        ],
+        [
+          "H3O+ + H2CCS -> H3C2S+ + H2O",
+          0.001620841109132559
+        ]
+      ]
+    },
+    {
+      "species": "HCOOCH3",
+      "log_diff": -5.711973308455676,
+      "question": "HCOOCH3 is underproduced by 10^5.7; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "H2COOCH3+ + e- -> HCOOCH3 + H",
+          0.9998928673824669
+        ],
+        [
+          "O + CH3OCH2 -> HCOOCH3 + H",
+          0.00010713261753313248
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + HCOOCH3 -> H2COOCH3+ + H2O",
+          0.46029858416124886
+        ],
+        [
+          "HCO+ + HCOOCH3 -> H2COOCH3+ + CO",
+          0.33256403047661703
+        ],
+        [
+          "C+ + HCOOCH3 -> HCOOCH3+ + C",
+          0.0748968861414232
+        ],
+        [
+          "H3+ + HCOOCH3 -> CH3OH2+ + CO + H2",
+          0.06664450085176196
+        ]
+      ]
+    },
+    {
+      "species": "SO2",
+      "log_diff": -2.835980314995748,
+      "question": "SO2 is underproduced by 10^2.8; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "O + SO -> SO2",
+          0.9305250717769693
+        ],
+        [
+          "OH + SO -> SO2 + H",
+          0.06934902120592176
+        ],
+        [
+          "HOSO+ + e- -> SO2 + H",
+          6.412601852546627e-05
+        ],
+        [
+          "H2O + HOSO+ -> SO2 + H3O+",
+          6.172571622028062e-05
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + SO2 -> CO + SO",
+          0.9993901683682536
+        ],
+        [
+          "C+ + SO2 -> SO+ + CO",
+          0.0002445536551956022
+        ],
+        [
+          "H+ + SO2 -> SO2+ + H",
+          0.00010292883966709253
+        ],
+        [
+          "H3+ + SO2 -> HOSO+ + H2",
+          8.030901318436595e-05
+        ]
+      ]
+    },
+    {
+      "species": "CH3C4H",
+      "log_diff": -4.068768650686998,
+      "question": "CH3C4H is underproduced by 10^4.1; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C5H5+ + e- -> CH3C4H + H",
+          0.9997538649727258
+        ],
+        [
+          "C2H + CH3CCH -> CH3C4H + H",
+          0.0001419577647807442
+        ],
+        [
+          "C2H + CH2CCH2 -> CH3C4H + H",
+          8.153058036780355e-05
+        ],
+        [
+          "C5H4CCH2 + CRPHOT -> CH3C4H + C2H2",
+          2.264643167134968e-05
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + CH3C4H -> C6H2 + H2",
+          0.9986975320560116
+        ],
+        [
+          "HCO+ + CH3C4H -> C5H5+ + CO",
+          0.0005659256681903198
+        ],
+        [
+          "H3+ + CH3C4H -> C5H5+ + H2",
+          0.0002551866718070609
+        ],
+        [
+          "C+ + CH3C4H -> C5H3+ + CH",
+          7.769618305608283e-05
+        ]
+      ]
+    },
+    {
+      "species": "H2CCCHCCH",
+      "log_diff": -4.03364643268792,
+      "question": "H2CCCHCCH is underproduced by 10^4.0; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C5H5+ + e- -> H2CCCHCCH + H",
+          0.9998178045282009
+        ],
+        [
+          "C2H + CH2CCH2 -> H2CCCHCCH + H",
+          0.0001467644304245307
+        ],
+        [
+          "C2H + CH3CCH -> H2CCCHCCH + H",
+          3.543104134160373e-05
+        ],
+        [
+          "C2 + CH3CHCH2 -> H2CCCHCCH + H + H",
+          3.302576056361543e-14
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + H2CCCHCCH -> C6H2 + H2",
+          0.9995903655643635
+        ],
+        [
+          "HCO+ + H2CCCHCCH -> C5H5+ + CO",
+          0.00019698245530106365
+        ],
+        [
+          "C+ + H2CCCHCCH -> C6H3+ + H",
+          8.692652453914174e-05
+        ],
+        [
+          "H2CCCHCCH + CRPHOT -> H2CCC + C2H2",
+          4.270284538077419e-05
+        ]
+      ]
+    },
+    {
+      "species": "HCCCH2CN",
+      "log_diff": -3.934908522467648,
+      "question": "HCCCH2CN is underproduced by 10^3.9; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CN + CH2CCH2 -> HCCCH2CN + H",
+          0.5069577256207148
+        ],
+        [
+          "HCCCH2CNH+ + H2O -> HCCCH2CN + H3O+",
+          0.26944629757599853
+        ],
+        [
+          "HCCCH2CNH+ + e- -> HCCCH2CN + H",
+          0.22358940994530613
+        ],
+        [
+          "HCCCH2CNH+ + NH3 -> HCCCH2CN + NH4+",
+          6.566857980552824e-06
+        ]
+      ],
+      "destroyers": [
+        [
+          "HCO+ + HCCCH2CN -> HCCCH2CNH+ + CO",
+          0.4783010605907685
+        ],
+        [
+          "H3+ + HCCCH2CN -> HCCCH2CNH+ + H2",
+          0.2161766706289804
+        ],
+        [
+          "C+ + HCCCH2CN -> C3H+ + CH2CN",
+          0.19799069530282876
+        ],
+        [
+          "He+ + HCCCH2CN -> C2H+ + CH2CN + He",
+          0.03372952534852586
+        ]
+      ]
+    },
+    {
+      "species": "H2CCCHCN",
+      "log_diff": -2.851215049742055,
+      "question": "H2CCCHCN is underproduced by 10^2.9; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CN + CH2CCH2 -> H2CCCHCN + H",
+          0.3410317189927913
+        ],
+        [
+          "H2CCCHCNH+ + H2O -> H2CCCHCN + H3O+",
+          0.27922928821839976
+        ],
+        [
+          "H2CCCHCNH+ + e- -> H2CCCHCN + H",
+          0.2317074398641176
+        ],
+        [
+          "CN + CH3CCH -> H2CCCHCN + H",
+          0.1480247476388283
+        ]
+      ],
+      "destroyers": [
+        [
+          "HCO+ + H2CCCHCN -> H2CCCHCNH+ + CO",
+          0.49044104471586164
+        ],
+        [
+          "H3+ + H2CCCHCN -> H2CCCHCNH+ + H2",
+          0.2215807689168883
+        ],
+        [
+          "C+ + H2CCCHCN -> C3H3+ + C2N",
+          0.20277851540000605
+        ],
+        [
+          "He+ + H2CCCHCN -> C2H+ + CH2CN + He",
+          0.03451085055048878
+        ]
+      ]
+    },
+    {
+      "species": "C5H6",
+      "log_diff": -11.144723888273194,
+      "question": "C5H6 is underproduced by 10^11.1; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CH + CH2CHCHCH2 -> C5H6 + H",
+          0.5904563836036393
+        ],
+        [
+          "C5H7+ + e- -> C5H6 + H",
+          0.4095436163963607
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + C5H6 -> C6H5 + H",
+          0.9962967437750456
+        ],
+        [
+          "CN + C5H6 -> C5H5CN + H",
+          0.0012458302044968887
+        ],
+        [
+          "H3O+ + C5H6 -> C5H7+ + H2O",
+          0.0008537263068605556
+        ],
+        [
+          "HCO+ + C5H6 -> C5H7+ + CO",
+          0.0006380835620909516
+        ]
+      ]
+    },
+    {
+      "species": "CH3CHCHCN",
+      "log_diff": -12.40766635670174,
+      "question": "CH3CHCHCN is underproduced by 10^12.4; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CN + CH3CHCH2 -> CH3CHCHCN + H",
+          0.6811052312589725
+        ],
+        [
+          "CH3CHCHCNH+ + e- -> CH3CHCHCN + H",
+          0.3188830676839142
+        ],
+        [
+          "C6H- + CH3CHCHCN+ -> CH3CHCHCN + C6H",
+          4.796647806273506e-06
+        ],
+        [
+          "C4H- + CH3CHCHCN+ -> CH3CHCHCN + C4H",
+          2.7024972265156616e-06
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + CH3CHCHCN -> CH3CHCHCNH+ + H2O",
+          0.32880714441935105
+        ],
+        [
+          "C+ + CH3CHCHCN -> CH3CHCHCN+ + C",
+          0.2807363568338654
+        ],
+        [
+          "HCO+ + CH3CHCHCN -> CH3CHCHCNH+ + CO",
+          0.21045932100173884
+        ],
+        [
+          "H3+ + CH3CHCHCN -> CH3CHCHCNH+ + H2",
+          0.09540657148915585
+        ]
+      ]
+    },
+    {
+      "species": "HCSCN",
+      "log_diff": -1.8383548795221072,
+      "question": "HCSCN is underproduced by 10^1.8; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "S + CH2CN -> HCSCN + H",
+          0.5094915736842599
+        ],
+        [
+          "CN + H2CS -> HCSCN + H",
+          0.4904627020530936
+        ],
+        [
+          "C6H- + HCSCNH+ -> HCSCN + C6H + H",
+          1.8743877753444147e-05
+        ],
+        [
+          "C4H- + HCSCNH+ -> HCSCN + C4H + H",
+          1.0560558058187992e-05
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + HCSCN -> HCSCNH+ + H2O",
+          0.43203239621808787
+        ],
+        [
+          "HCO+ + HCSCN -> HCSCNH+ + CO",
+          0.27520340172874896
+        ],
+        [
+          "H3+ + HCSCN -> HCSCNH+ + H2",
+          0.12585657139925993
+        ],
+        [
+          "C+ + HCSCN -> HCS+ + C2N",
+          0.11478773156792711
+        ]
+      ]
+    },
+    {
+      "species": "C5O",
+      "log_diff": 3.9797229742497118,
+      "question": "C5O is overproduced by 10^4.0; rate uncertainties cannot explain it. Search for missing destruction channels, wrong product branching, or grain-surface depletion not in a gas-phase model.",
+      "producers": [
+        [
+          "HC5O+ + e- -> C5O + H",
+          0.43388465809890536
+        ],
+        [
+          "O + C5- -> C5O + e-",
+          0.4125334201161499
+        ],
+        [
+          "HC5OH+ + e- -> C5O + H + H",
+          0.1446531227978405
+        ],
+        [
+          "He+ + C6O -> C+ + C5O + He",
+          0.005717976992767968
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + C5O -> HC5O+ + H2O",
+          0.4074847623767002
+        ],
+        [
+          "HCO+ + C5O -> HC5O+ + CO",
+          0.2592145288165159
+        ],
+        [
+          "H3+ + C5O -> HC5O+ + H2",
+          0.11948546499215171
+        ],
+        [
+          "H+ + C5O -> C5O+ + H",
+          0.05883269373595136
+        ]
+      ]
+    },
+    {
+      "species": "H2CCHC3N",
+      "log_diff": -3.1300750483415936,
+      "question": "H2CCHC3N is underproduced by 10^3.1; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CN + CH2CHCCH -> H2CCHC3N + H",
+          0.5906156422111009
+        ],
+        [
+          "H2CCHC3NH+ + e- -> H2CCHC3N + H",
+          0.40396744464960493
+        ],
+        [
+          "C2H + CH2CHCN -> H2CCHC3N + H",
+          0.0054169131392942235
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + H2CCHC3N -> H2CCHC3NH+ + H2O",
+          0.4082904342031789
+        ],
+        [
+          "HCO+ + H2CCHC3N -> H2CCHC3NH+ + CO",
+          0.2592352240577413
+        ],
+        [
+          "H3+ + H2CCHC3N -> H2CCHC3NH+ + H2",
+          0.11981269424241262
+        ],
+        [
+          "C+ + H2CCHC3N -> C3H3+ + C3N",
+          0.10862041068972521
+        ]
+      ]
+    },
+    {
+      "species": "HCCCHCHCN",
+      "log_diff": -3.0670609081636115,
+      "question": "HCCCHCHCN is underproduced by 10^3.1; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CN + CH2CHCCH -> HCCCHCHCN + H",
+          0.4088468998809988
+        ],
+        [
+          "HCCCHCHCNH+ + e- -> HCCCHCHCN + H",
+          0.40385846631383854
+        ],
+        [
+          "C3N + C2H4 -> HCCCHCHCN + H",
+          0.18729463380516279
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + HCCCHCHCN -> HCCCHCHCNH+ + H2O",
+          0.40726354162104145
+        ],
+        [
+          "HCO+ + HCCCHCHCN -> HCCCHCHCNH+ + CO",
+          0.2594586550824352
+        ],
+        [
+          "H3+ + HCCCHCHCN -> HCCCHCHCNH+ + H2",
+          0.1196658934929978
+        ],
+        [
+          "H+ + HCCCHCHCN -> HCCCHCHCN+ + H",
+          0.058920375646285716
+        ]
+      ]
+    },
+    {
+      "species": "C4S",
+      "log_diff": 2.602561225719745,
+      "question": "C4S is overproduced by 10^2.6; rate uncertainties cannot explain it. Search for missing destruction channels, wrong product branching, or grain-surface depletion not in a gas-phase model.",
+      "producers": [
+        [
+          "S + C4H -> C4S + H",
+          0.5755924243148806
+        ],
+        [
+          "HC4S+ + e- -> C4S + H",
+          0.36786585301519115
+        ],
+        [
+          "C + HC3S -> C4S + H",
+          0.046425269499542204
+        ],
+        [
+          "C + H2CCCS -> C4S + H2",
+          0.00578712850447987
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + C4S -> HC4S+ + H2O",
+          0.4500659955900518
+        ],
+        [
+          "HCO+ + C4S -> HC4S+ + CO",
+          0.23539902710840807
+        ],
+        [
+          "H3+ + C4S -> HC4S+ + H2",
+          0.1091604769367892
+        ],
+        [
+          "C+ + C4S -> C5+ + S",
+          0.09896203214237949
+        ]
+      ]
+    },
+    {
+      "species": "CH3C6H",
+      "log_diff": -3.753290569337379,
+      "question": "CH3C6H is underproduced by 10^3.8; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CH3C6H2+ + e- -> CH3C6H + H",
+          0.9997803877667226
+        ],
+        [
+          "CH3CCH + C4H -> CH3C6H + H",
+          0.00020640907661594287
+        ],
+        [
+          "CH2CCH2 + C4H -> CH3C6H + H",
+          1.3203156619841517e-05
+        ],
+        [
+          "CH3CHCH2 + C4H -> CH3C6H + H2 + H",
+          4.150164209226675e-14
+        ]
+      ],
+      "destroyers": [
+        [
+          "C + CH3C6H -> C8H2 + H2",
+          0.99772707408745
+        ],
+        [
+          "HCO+ + CH3C6H -> CH3C6H2+ + CO",
+          0.0009671716145546877
+        ],
+        [
+          "H3+ + CH3C6H -> CH3C6H2+ + H2",
+          0.00045461562823040114
+        ],
+        [
+          "C+ + CH3C6H -> C8H2+ + H2",
+          0.00020537066189528315
+        ]
+      ]
+    },
+    {
+      "species": "H2CCCHC3N",
+      "log_diff": -4.173715932262837,
+      "question": "H2CCCHC3N is underproduced by 10^4.2; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C3N + CH3CCH -> H2CCCHC3N + H",
+          0.5440727762113515
+        ],
+        [
+          "H2CCCHC3NH+ + e- -> H2CCCHC3N + H",
+          0.33545370604675395
+        ],
+        [
+          "CN + H2CCCHCCH -> H2CCCHC3N + H",
+          0.09192237059461367
+        ],
+        [
+          "C3N + CH2CCH2 -> H2CCCHC3N + H",
+          0.02855114714728063
+        ]
+      ],
+      "destroyers": [
+        [
+          "HCO+ + H2CCCHC3N -> H2CCCHC3NH+ + CO",
+          0.4347976200094731
+        ],
+        [
+          "H3+ + H2CCCHC3N -> H2CCCHC3NH+ + H2",
+          0.20411341379109454
+        ],
+        [
+          "H+ + H2CCCHC3N -> H2CCCHC3N+ + H",
+          0.1005782284003966
+        ],
+        [
+          "C+ + H2CCCHC3N -> C4H3+ + C3N",
+          0.09188243504872849
+        ]
+      ]
+    },
+    {
+      "species": "C5H5CCH",
+      "log_diff": -3.718915278379697,
+      "question": "C5H5CCH is underproduced by 10^3.7; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C5H5CCH2+ + e- -> C5H5CCH + H",
+          0.9141576639208147
+        ],
+        [
+          "C5H4CCH3+ + e- -> C5H5CCH + H",
+          0.08195274632216583
+        ],
+        [
+          "CH3 + C6H4 -> C5H5CCH + H",
+          0.0038892201076569247
+        ],
+        [
+          "C3H + CH2CHCHCH2 -> C5H5CCH + H",
+          3.688967723034497e-07
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + C5H5CCH -> C5H5CCH2+ + H2O",
+          0.5105880623197278
+        ],
+        [
+          "HCO+ + C5H5CCH -> C5H5CCH2+ + CO",
+          0.32055963537294935
+        ],
+        [
+          "H3+ + C5H5CCH -> C5H5CCH2+ + H2",
+          0.1500256478671056
+        ],
+        [
+          "C5H5CCH + CRPHOT -> C5H5 + C2H",
+          0.015104216063493325
+        ]
+      ]
+    },
+    {
+      "species": "C5H4CCH2",
+      "log_diff": -3.360299341642006,
+      "question": "C5H4CCH2 is underproduced by 10^3.4; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C5H5CCH2+ + e- -> C5H4CCH2 + H",
+          0.9174157705743569
+        ],
+        [
+          "C5H4CCH3+ + e- -> C5H4CCH2 + H",
+          0.08224483027945946
+        ],
+        [
+          "CH3 + C6H4 -> C5H4CCH2 + H",
+          0.0003393983909111906
+        ],
+        [
+          "C2H + C5H6 -> C5H4CCH2 + H",
+          7.552724810982514e-10
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + C5H4CCH2 -> C5H4CCH3+ + H2O",
+          0.45292245863250113
+        ],
+        [
+          "HCO+ + C5H4CCH2 -> C5H4CCH3+ + CO",
+          0.33851876583020946
+        ],
+        [
+          "C5H4CCH2 + CRPHOT -> CH3C4H + C2H2",
+          0.07338579719520778
+        ],
+        [
+          "C5H4CCH2 + CRPHOT -> C5H5 + C2H",
+          0.07338579719520778
+        ]
+      ]
+    },
+    {
+      "species": "C5H5CN",
+      "log_diff": -9.83459491077803,
+      "question": "C5H5CN is underproduced by 10^9.8; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C2N + CH2CHCHCH2 -> C5H5CN + H",
+          0.5281151287408211
+        ],
+        [
+          "C5H5CNH+ + e- -> C5H5CN + H",
+          0.45462949513676837
+        ],
+        [
+          "CN + C5H6 -> C5H5CN + H",
+          0.017255376122410508
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + C5H5CN -> C5H5CNH+ + H2O",
+          0.4482764244083675
+        ],
+        [
+          "HCO+ + C5H5CN -> C5H5CNH+ + CO",
+          0.2831376959009812
+        ],
+        [
+          "H3+ + C5H5CN -> C5H5CNH+ + H2",
+          0.1330878817788698
+        ],
+        [
+          "H+ + C5H5CN -> C5H5+ + HCN",
+          0.06587802050428632
+        ]
+      ]
+    },
+    {
+      "species": "HC7O",
+      "log_diff": 1.6881991026722096,
+      "question": "HC7O is overproduced by 10^1.7; rate uncertainties cannot explain it. Search for missing destruction channels, wrong product branching, or grain-surface depletion not in a gas-phase model.",
+      "producers": [
+        [
+          "HC7OH+ + e- -> HC7O + H",
+          0.6767794380605769
+        ],
+        [
+          "O + C7H- -> HC7O + e-",
+          0.3220509520982907
+        ],
+        [
+          "H2C7OH+ + e- -> HC7O + H + H",
+          0.001169609841132336
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + HC7O -> HC7OH+ + H2O",
+          0.4042008276704003
+        ],
+        [
+          "HCO+ + HC7O -> HC7OH+ + CO",
+          0.25463028890438444
+        ],
+        [
+          "H3+ + HC7O -> HC7OH+ + H2",
+          0.12097900956994576
+        ],
+        [
+          "H+ + HC7O -> HC7O+ + H",
+          0.05982403059840498
+        ]
+      ]
+    },
+    {
+      "species": "C6H5CN",
+      "log_diff": -2.4971999334513657,
+      "question": "C6H5CN is underproduced by 10^2.5; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "CN + C6H6 -> C6H5CN + H",
+          0.5939203663269281
+        ],
+        [
+          "C6H5CNH+ + e- -> C6H5CN + H",
+          0.4060796336730718
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3O+ + C6H5CN -> C6H5CNH+ + H2O",
+          0.39961181248943106
+        ],
+        [
+          "HCO+ + C6H5CN -> C6H5CNH+ + CO",
+          0.25151482682354703
+        ],
+        [
+          "H3+ + C6H5CN -> C6H5CNH+ + H2",
+          0.12032645540739889
+        ],
+        [
+          "C+ + C6H5CN -> C6H5+ + C2N",
+          0.1073718759338539
+        ]
+      ]
+    },
+    {
+      "species": "C10H-",
+      "log_diff": -3.0324230308348064,
+      "question": "C10H- is underproduced by 10^3.0; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C10H + e- -> C10H-",
+          0.6990279709270703
+        ],
+        [
+          "H + C10- -> C10H-",
+          0.21446806053595002
+        ],
+        [
+          "O + C11H- -> CO + C10H-",
+          0.08650396853697982
+        ]
+      ],
+      "destroyers": [
+        [
+          "O + C10H- -> CO + C9H-",
+          0.4115244110423154
+        ],
+        [
+          "H + C10H- -> C10H2 + e-",
+          0.3040574391683782
+        ],
+        [
+          "C + C10H- -> C11H + e-",
+          0.12851936080626405
+        ],
+        [
+          "C + C10H- -> C5H- + C6",
+          0.12851936080626405
+        ]
+      ]
+    },
+    {
+      "species": "HC11N",
+      "log_diff": -2.5647913702584635,
+      "question": "HC11N is underproduced by 10^2.6; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "H + C11N- -> HC11N + e-",
+          0.5029199648499747
+        ],
+        [
+          "HC11NH+ + e- -> HC11N + H",
+          0.20998614042162175
+        ],
+        [
+          "H2C11NH+ + e- -> HC11N + H2",
+          0.19831351823886212
+        ],
+        [
+          "C2H + HC9N -> HC11N + H",
+          0.043955072700319196
+        ]
+      ],
+      "destroyers": [
+        [
+          "HCO+ + HC11N -> HC11NH+ + CO",
+          0.6676445818645295
+        ],
+        [
+          "H3+ + HC11N -> HC11NH+ + H2",
+          0.17923210046113588
+        ],
+        [
+          "H+ + HC11N -> HC11N+ + H",
+          0.09404356926655368
+        ],
+        [
+          "He+ + HC11N -> C10H+ + CN + He",
+          0.05544589095709882
+        ]
+      ]
+    }
+  ],
+  "timings": {
+    "model_s": 10.889379024505615,
+    "sensitivity_s": 111.8948323726654
+  }
+}

@@ -1,0 +1,3 @@
+# Competing hypothesis for the benzene route: c-C6H5+ + H2 is ~700x slower than RATE22 assumes.
+reaction_id,rtype,reactant1,reactant2,product1,product2,product3,product4,alpha,beta,gamma,tmin,tmax,source_type,uncertainty_factor,doi,reference,notes
+HYP001,RA,H2,C6H5+,C6H7+,,,,9.0e-14,0,0,10,300,M,3,10.1038/s41550-025-02504-y,"Kocheril, Zagorec-Marks & Lewandowski 2025, Nat. Astron.; upper limit 9e-14 via Kocheril (priv. comm.) as quoted by Willis et al. 2026 (arXiv:2604.21892)","HYPOTHESIS: replaces RATE22 8630 (6.0e-11, measured, accuracy A). The value is an experimental UPPER LIMIT. Loison et al. 2025 argue instead that the phenylium routes should be removed. Use with --replace-duplicates."
