@@ -1,0 +1,24 @@
+{
+  "job_id": "qc-frequencies-e24c88cfdfdc",
+  "kind": "qc.frequencies",
+  "ok": true,
+  "outputs": {
+    "freqs_cm1": [
+      1611.381427412131,
+      3853.8857571892067,
+      3953.0628077537467
+    ],
+    "n_imaginary": 0,
+    "zpe_K": 6775.437706478041,
+    "energy_Eh": -76.46292761250535,
+    "method": "b3lyp",
+    "basis": "def2-tzvp"
+  },
+  "error": "",
+  "seconds": 6.911198139190674,
+  "host": "LAPTOP-VQVNSTR6",
+  "software": {
+    "pyscf": "2.15.1"
+  },
+  "finished": "2026-12-13T17:27:08+00:00"
+}

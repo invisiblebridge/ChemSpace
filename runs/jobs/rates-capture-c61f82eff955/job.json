@@ -1,0 +1,21 @@
+{
+  "kind": "rates.capture",
+  "inputs": {
+    "kind": "langevin",
+    "masses": [
+      3.0235,
+      12.011
+    ],
+    "alpha_A3": 1.8628018737234229,
+    "temperatures": [
+      10,
+      20,
+      50,
+      100,
+      200,
+      300
+    ]
+  },
+  "rung": 1,
+  "purpose": "umist:3447"
+}

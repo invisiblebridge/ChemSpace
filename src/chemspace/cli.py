@@ -19,6 +19,7 @@ RATES = ROOT / "data" / "umist22" / "rate22_final.rates"
 OBS = ROOT / "data" / "observations" / "tmc1_rate22_tableA1.csv"
 LIBRARY = ROOT / "library" / "library.jsonl"
 RUNS = ROOT / "runs"
+SURFACE = ROOT / "data" / "surface"
 
 
 def _setup(args):
@@ -37,11 +38,19 @@ def _setup(args):
     for extra in args.obs or []:
         obs = merge_observations(obs, load_observations(extra))
     x0 = initial_abundances_per_H2(RATE22_LOW_METAL_PER_NH)
-    return net, obs, x0
+    env = TMC1_RATE22
+    if args.grains:
+        from .surface import GrainModel, add_grain_chemistry, load_binding_energies
+        net, grep = add_grain_chemistry(net, load_binding_energies(SURFACE / "binding_energies.csv"),
+                                        SURFACE / "grain_reactions.csv")
+        env = TMC1_RATE22.with_(grain=GrainModel(cd_efficiency=args.cd))
+        print(f"grain chemistry: {grep.n_freeze} freeze-out, {grep.n_desorb} desorption, {grep.n_lh} surface reactions, "
+              f"{grep.n_cd} chemical-desorption channels (f_CD = {args.cd}); {len(grep.skipped)} reactions skipped")
+    return net, obs, x0, env
 
 
 def cmd_baseline(args) -> None:
-    net, obs, x0 = _setup(args)
+    net, obs, x0, env = _setup(args)
     lib = Library(LIBRARY)
     net = lib.apply(net)
     print(net.summary())
@@ -49,7 +58,7 @@ def cmd_baseline(args) -> None:
     clamp = dict((kv.split("=")[0], float(kv.split("=")[1])) for kv in (args.clamp or []))
     if clamp:
         print("COUNTERFACTUAL: holding " + ", ".join(f"{k} = {v:.2e}" for k, v in clamp.items()) + " (not a prediction)")
-    res = run(compile_model(net, TMC1_RATE22, clamp=clamp), x0)
+    res = run(compile_model(net, env, clamp=clamp), x0)
     print(f"solved in {time.time() - t:.1f} s: {res.message}")
     v = validate_against_source_model(res, obs, 1.6e5)
     print(f"vs published RATE22 model at 1.6e5 yr: median |dlog| {v['median_abs_dex']:.2f} dex, "
@@ -71,8 +80,8 @@ def cmd_baseline(args) -> None:
 
 
 def cmd_loop(args) -> None:
-    net, obs, x0 = _setup(args)
-    loop = DiscoveryLoop(net, TMC1_RATE22, x0, obs, Library(LIBRARY), RUNS / args.run_name)
+    net, obs, x0, env = _setup(args)
+    loop = DiscoveryLoop(net, env, x0, obs, Library(LIBRARY), RUNS / args.run_name)
     targets = args.targets.split(",") if args.targets else None
     it = loop.iterate(n_samples=args.samples, workers=args.workers, seed=args.seed, targets=targets, top=args.top)
     d = it.decision
@@ -104,6 +113,8 @@ def main(argv=None) -> None:
     def common(sp):
         sp.add_argument("--ext", action="append", help="extension network CSV (repeatable)")
         sp.add_argument("--obs", action="append", help="extra observation CSV, overrides same species (repeatable)")
+        sp.add_argument("--grains", action="store_true", help="add gas-grain (surface) chemistry")
+        sp.add_argument("--cd", type=float, default=0.01, help="chemical desorption efficiency (with --grains)")
         sp.add_argument("--replace-duplicates", action="store_true",
                         help="let extension rates replace base reactions with the same reactants and products")
         sp.add_argument("--targets", help="comma-separated species")

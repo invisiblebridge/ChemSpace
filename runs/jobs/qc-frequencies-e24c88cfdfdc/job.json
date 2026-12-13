@@ -1,0 +1,10 @@
+{
+  "kind": "qc.frequencies",
+  "inputs": {
+    "atoms": "O 0 0 0.1173; H 0 0.7572 -0.4692; H 0 -0.7572 -0.4692",
+    "method": "b3lyp",
+    "basis": "def2-tzvp"
+  },
+  "rung": 2,
+  "purpose": "validation: H2O"
+}

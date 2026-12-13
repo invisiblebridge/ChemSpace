@@ -1,0 +1,39 @@
+{
+  "job_id": "rates-capture-c61f82eff955",
+  "kind": "rates.capture",
+  "ok": true,
+  "outputs": {
+    "temperatures": [
+      10,
+      20,
+      50,
+      100,
+      200,
+      300
+    ],
+    "k": [
+      2.0566939657114763e-09,
+      2.0566939657114763e-09,
+      2.0566939657114763e-09,
+      2.0566939657114763e-09,
+      2.0566939657114763e-09,
+      2.0566939657114763e-09
+    ],
+    "fit": {
+      "alpha": 2.0566939657114866e-09,
+      "beta": 2.273618227433783e-16,
+      "gamma": 0.0,
+      "tmin": 10.0,
+      "tmax": 300.0,
+      "max_rel_error": 5.10702591327572e-15
+    },
+    "method": "capture theory (langevin)"
+  },
+  "error": "",
+  "seconds": 1.0730464458465576,
+  "host": "LAPTOP-VQVNSTR6",
+  "software": {
+    "chemspace.rates": "0.1"
+  },
+  "finished": "2026-12-13T17:27:35+00:00"
+}

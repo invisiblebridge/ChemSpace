@@ -100,3 +100,24 @@ class Library:
             r2.origin = f"ChemSpace library ({rec.method})"
             net.reactions.append(r2)
         return net
+
+
+def record_rate_from_job(library: "Library", job, result, reaction_key: str, uncertainty_factor: float,
+                         notes: str = "", inputs_from: list | None = None) -> PropertyRecord:
+    """Turn a successful rate job (rates.capture / rates.tst) into a library record.
+
+    The reference is the job id, so the calculation can always be traced and rerun;
+    ``inputs_from`` lists the job ids of upstream calculations (e.g. the QC polarisability).
+    """
+    if not result.ok:
+        raise ValueError(f"job {result.job_id} failed; nothing to record")
+    fit = result.outputs["fit"]
+    chain = f" (inputs: {', '.join(inputs_from)})" if inputs_from else ""
+    return library.add(PropertyRecord(
+        quantity="rate_coefficient", subject=reaction_key,
+        value={"alpha": fit["alpha"], "beta": fit["beta"], "gamma": fit["gamma"]},
+        uncertainty_factor=uncertainty_factor, method=result.outputs["method"], rung=job.rung,
+        provenance="computed", reference=f"chemspace-job:{result.job_id}{chain}",
+        valid_tmin=fit["tmin"], valid_tmax=fit["tmax"],
+        notes=(notes + f" Fit max error {fit['max_rel_error']:.1%}.").strip(),
+    ))

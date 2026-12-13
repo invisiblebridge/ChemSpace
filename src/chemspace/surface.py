@@ -10,7 +10,7 @@ PD   CR-induced UV photodesorption k = F_UV Y / (4 Ns)  (sub-monolayer approxima
 LH   surface reaction (diffusive)  k = kappa (R_i + R_j) / n_d                   [cm^3 s^-1]
      R = nu0 exp(-Ed/Td) / N_sites,  Ed = f_diff * Eb,
      kappa = 1, or max(exp(-Ea/Td), exp(-(2 w / hbar) sqrt(2 mu kB Ea))) with w = 1 Å
-CD   chemical desorption: a fraction f_CD of single-product LH reactions puts the
+CDES chemical desorption: a fraction f_CD of single-product LH reactions puts the
      product straight into the gas (Garrod et al. 2007 use a ~ 0.01).
 
 Binding energies come from a data file with provenance (default: the UCLCHEM species
@@ -34,7 +34,7 @@ KB = 1.380649e-16
 AMU = 1.66053906660e-24
 HBAR = 1.054571817e-27
 
-SURFACE_TYPES = {"FR", "TD", "CRD", "PD", "LH", "CD"}
+SURFACE_TYPES = {"FR", "TD", "CRD", "PD", "LH", "CDES"}
 
 # Species that never freeze in this model (standard practice).
 NO_FREEZE = {"H2", "He", "e-"}
@@ -52,6 +52,7 @@ class GrainModel:
     sticking: float = 1.0
     barrier_width_cm: float = 1.0e-8   # 1 Å rectangular barrier for tunnelling
     dust_temperature: float | None = None   # default: gas temperature
+    competition: bool = True           # reaction-diffusion competition for barrier reactions
 
     @property
     def n_sites(self) -> float:
@@ -95,17 +96,28 @@ def surface_rate(r: Reaction, env: Environment) -> float:
         return 3.16e-19 * (env.zeta / 1.3e-17) * _nu0(p["Eb"], p["mass"], g) * math.exp(-p["Eb"] / 70.0)
     if r.rtype == "PD":
         return g.cr_uv_flux * (env.zeta / 1.3e-17) * g.photodesorption_yield / (4 * g.site_density)
-    if r.rtype in ("LH", "CD"):
-        R = 0.0
+    if r.rtype in ("LH", "CDES"):
+        R, hops, nus = 0.0, 0.0, []
         for Eb, m in p["reactants"]:
-            R += _nu0(Eb, m, g) * math.exp(-g.diffusion_ratio * Eb / Td) / g.n_sites
+            nu = _nu0(Eb, m, g)
+            hop = nu * math.exp(-g.diffusion_ratio * Eb / Td)
+            hops += hop
+            nus.append(nu)
+            R += hop / g.n_sites
         Ea = p.get("Ea", 0.0)
         if Ea > 0:
             mu = p["mu"] * AMU
-            kappa = max(math.exp(-Ea / Td), math.exp(-2 * g.barrier_width_cm / HBAR * math.sqrt(2 * mu * KB * Ea)))
+            prob = max(math.exp(-Ea / Td), math.exp(-2 * g.barrier_width_cm / HBAR * math.sqrt(2 * mu * KB * Ea)))
+            if g.competition:
+                # Reaction-diffusion competition (Chang et al. 2007; Garrod & Pauly 2011): once the
+                # reactants meet, they attempt to react at nu * prob per second until one hops away.
+                k_r = max(nus) * prob
+                kappa = k_r / (k_r + hops)
+            else:
+                kappa = prob
         else:
             kappa = 1.0
-        frac = p.get("branch", 1.0) * (g.cd_efficiency if r.rtype == "CD" else (1 - g.cd_efficiency) if p.get("has_cd") else 1.0)
+        frac = p.get("branch", 1.0) * (g.cd_efficiency if r.rtype == "CDES" else (1 - g.cd_efficiency) if p.get("has_cd") else 1.0)
         return frac * kappa * R / n_d
     raise ValueError(r.rtype)
 
@@ -177,7 +189,7 @@ def add_grain_chemistry(network: Network, binding: dict[str, BindingEnergy], lh_
             nl += 1
             if has_cd:
                 idx += 1
-                rx.append(Reaction(idx, "CD", (r1, r2), (gas_prod,), fit(row["source"], 10.0), origin="grain model",
+                rx.append(Reaction(idx, "CDES", (r1, r2), (gas_prod,), fit(row["source"], 10.0), origin="grain model",
                                    notes={"id": row["id"] + "-CD", "surface": dict(p)}))
                 ncd += 1
 

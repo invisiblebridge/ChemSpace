@@ -1,0 +1,21 @@
+{
+  "job_id": "qc-binding_energy-475d6d991e4f",
+  "kind": "qc.binding_energy",
+  "ok": true,
+  "outputs": {
+    "binding_energy_K": 2199.593468883324,
+    "E_complex_Eh": -152.5350534225302,
+    "E_surface_Eh": -76.26432177288483,
+    "E_adsorbate_Eh": -76.26376595161324,
+    "counterpoise": true,
+    "method": "mp2",
+    "basis": "aug-cc-pvdz"
+  },
+  "error": "",
+  "seconds": 3.1404645442962646,
+  "host": "LAPTOP-VQVNSTR6",
+  "software": {
+    "pyscf": "2.15.1"
+  },
+  "finished": "2026-12-13T17:28:14+00:00"
+}

@@ -38,6 +38,14 @@ def suggest_experiment(r: Reaction, T: float) -> tuple[int, str]:
     """Pick the cheapest rung that could plausibly improve this rate, and a method."""
     fit, extrapolated = r.select_fit(T)
     good_already = fit.accuracy in ("A", "B")
+    if r.rtype in ("TD", "CRD", "PD", "FR"):
+        return 2, "Binding-energy distribution on amorphous water-ice clusters (qc.binding_energy, counterpoise-corrected)"
+    if r.rtype == "LH":
+        if r.notes.get("surface", {}).get("Ea", 0) > 0:
+            return 3, "Surface reaction barrier on an ice cluster (DFT + CCSD(T) single points) with tunnelling (rates.tst, Eckart)"
+        return 2, "Binding energies and diffusion barriers of both reactants on ice (qc.binding_energy; diffusion from MD/NEB)"
+    if r.rtype == "CDES":
+        return 3, "Chemical desorption probability from ab initio MD of the product's energy dissipation on ice (md.run)"
     if r.rtype in ("DR", "RR", "REA", "CP"):
         return 4, "Storage-ring / afterglow measurement of rate and product branching (theory unreliable for these)"
     if r.rtype in ("IN", "CE") and fit.gamma == 0.0:

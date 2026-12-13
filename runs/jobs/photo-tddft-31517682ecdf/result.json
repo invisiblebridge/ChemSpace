@@ -1,0 +1,48 @@
+{
+  "job_id": "photo-tddft-31517682ecdf",
+  "kind": "photo.tddft",
+  "ok": true,
+  "outputs": {
+    "excitations_eV": [
+      6.905231710179602,
+      8.352147653611397,
+      9.086694131236039,
+      10.247064046840785,
+      10.511224867945678,
+      11.090776021453486,
+      11.152931746661023,
+      11.371358395934676
+    ],
+    "oscillator_strengths": [
+      0.0505526021687108,
+      6.259636147268256e-23,
+      0.08611534939276645,
+      5.504693904774881e-05,
+      0.013810675519454483,
+      0.000663590868942365,
+      0.0011182027272221072,
+      1.9062448723188984e-24
+    ],
+    "sigma_grid_eV": [
+      5.0,
+      13.6,
+      2000
+    ],
+    "sigma_peak_cm2": 1.7759237689015396e-17,
+    "photorate_ISRF_s": 5.723826297706167e-10,
+    "umist_PH": {
+      "alpha": 5.723826297706167e-10,
+      "gamma": null
+    },
+    "caveats": "vertical excitations only; dissociation yield assumed 1 above threshold; gamma not computed",
+    "method": "TD-b3lyp",
+    "basis": "aug-cc-pvdz"
+  },
+  "error": "",
+  "seconds": 5.767314910888672,
+  "host": "LAPTOP-VQVNSTR6",
+  "software": {
+    "pyscf": "2.15.1"
+  },
+  "finished": "2026-12-13T17:27:15+00:00"
+}

@@ -1,0 +1,171 @@
+{
+  "iteration": 3,
+  "environment": {
+    "name": "TMC-1 (RATE22 dark cloud)",
+    "temperature": 10.0,
+    "n_H2": 10000.0,
+    "zeta": 1.3e-17,
+    "A_V": 10.0,
+    "G0": 1.0,
+    "albedo": 0.5,
+    "h2_grain_k0": 5.2e-17,
+    "grain": "GrainModel(radius_cm=1e-05, dust_to_H=1.3e-12, site_density=1500000000000000.0, diffusion_ratio=0.5, cd_efficiency=0.01, photodesorption_yield=0.001, cr_uv_flux=10000.0, sticking=1.0, barrier_width_cm=1e-08, dust_temperature=None, competition=True)"
+  },
+  "best_time_yr": 2282092.971067451,
+  "metrics": {
+    "D": 1.2444810540963118,
+    "D_red": 0.8418400084613972,
+    "N_R": 6,
+    "N_within_10": 90,
+    "n_detected": 136
+  },
+  "loop1_species": [
+    "CH3CCH",
+    "C6H5CN",
+    "C6H5CCH",
+    "C5H5CN",
+    "1-C10H7CN",
+    "2-C10H7CN"
+  ],
+  "loop2_species": [
+    "c-C9H8",
+    "c-C9H7CN"
+  ],
+  "consistent_species": [],
+  "missing_species": [
+    "c-C5H",
+    "c-C3HCCH"
+  ],
+  "proposals": [
+    {
+      "reaction_key": "umist:2150",
+      "reaction": "C+ + CH3 -> C2H+ + H2",
+      "origin": "UMIST RATE22",
+      "type": "IN",
+      "rung": 1,
+      "method": "Capture theory (Langevin / ADO / SACM with dipole from rate22_dipole.specs), then check product branching with DFT",
+      "cost": 1.0,
+      "expected_gain_dex2": 1.9624,
+      "priority": 1.962384,
+      "targets": {
+        "C5H5CN": -0.39,
+        "2-C10H7CN": -0.37
+      },
+      "current_uncertainty_factor": 2.0,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "Leung et al, ApJS, 56, 231 (1984)",
+      "current_doi": "10.1086/190982"
+    },
+    {
+      "reaction_key": "ext:FR-O",
+      "reaction": "O -> #O",
+      "origin": "grain model",
+      "type": "FR",
+      "rung": 2,
+      "method": "Binding-energy distribution on amorphous water-ice clusters (qc.binding_energy, counterpoise-corrected)",
+      "cost": 10.0,
+      "expected_gain_dex2": 2.2772,
+      "priority": 0.227725,
+      "targets": {
+        "C6H5CN": 0.428,
+        "2-C10H7CN": 0.413
+      },
+      "current_uncertainty_factor": 1.5,
+      "current_provenance": "literature",
+      "used_outside_validated_T_range": false,
+      "current_reference": "UCLCHEM default_species.csv (commit ec9f78b, MIT licence)",
+      "current_doi": ""
+    }
+  ],
+  "structural_questions": [
+    {
+      "species": "c-C9H8",
+      "log_diff": -20.956168430475362,
+      "question": "c-C9H8 is underproduced by 10^21.0; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "C9H9+ + e- -> c-C9H8 + H",
+          1.0
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3+ + c-C9H8 -> C9H9+ + H2",
+          0.41757135705949616
+        ],
+        [
+          "H3O+ + c-C9H8 -> C9H9+ + H2O",
+          0.26975936079994056
+        ],
+        [
+          "HCO+ + c-C9H8 -> C9H9+ + CO",
+          0.09429817525093023
+        ],
+        [
+          "H+ + c-C9H8 -> C6H5+ + CH2CCH + H",
+          0.07016145281984312
+        ]
+      ],
+      "upstream": [
+        {
+          "species": "c-C9H8",
+          "abundance": 1e-40,
+          "main_route": null,
+          "share": 0.0
+        }
+      ]
+    },
+    {
+      "species": "c-C9H7CN",
+      "log_diff": -19.32221929473392,
+      "question": "c-C9H7CN is underproduced by 10^19.3; rate uncertainties cannot explain it. Search for missing formation pathways or precursors (including grain-surface formation, which a gas-phase network lacks), or reconsider the physical conditions.",
+      "producers": [
+        [
+          "c-C9H7CNH+ + e- -> c-C9H7CN + H",
+          0.9998325591396022
+        ],
+        [
+          "CN + c-C9H8 -> c-C9H7CN + H",
+          0.0001674408603976525
+        ]
+      ],
+      "destroyers": [
+        [
+          "H3+ + c-C9H7CN -> c-C9H7CNH+ + H2",
+          0.46681197214289216
+        ],
+        [
+          "H3O+ + c-C9H7CN -> c-C9H7CNH+ + H2O",
+          0.27341856776255913
+        ],
+        [
+          "HCO+ + c-C9H7CN -> c-C9H7CNH+ + CO",
+          0.0950646093631907
+        ],
+        [
+          "H+ + c-C9H7CN -> C6H5+ + CH2CCH + CN",
+          0.03130068079495378
+        ]
+      ],
+      "upstream": [
+        {
+          "species": "c-C9H7CN",
+          "abundance": 1e-40,
+          "main_route": "CN + c-C9H8 -> c-C9H7CN + H",
+          "share": 0.0001674408603976525
+        },
+        {
+          "species": "c-C9H8",
+          "abundance": 1e-40,
+          "main_route": null,
+          "share": 0.0
+        }
+      ]
+    }
+  ],
+  "timings": {
+    "model_s": 9.713054656982422,
+    "sensitivity_s": 157.19591689109802
+  }
+}

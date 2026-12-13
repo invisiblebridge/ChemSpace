@@ -50,3 +50,24 @@ Each run holds one species at its observed abundance from t = 0 (`--clamp`). The
 - The model is gas-phase only and uses a single-point physical model. Clamping one species changes element budgets slightly (by design).
 - 43 of the 92 aromatic-extension reactions are estimates (×10). The 2026 measured ion rates were taken at 0.3 eV collision energy, not at 10 K.
 - Observational uncertainties are floored at 0.3 dex. N(H₂) = 10²² cm⁻² is assumed for GOTHAM column densities.
+
+## 4. Iteration 3: gas–grain chemistry (the counterfactual becomes a prediction)
+
+`--grains` adds a two-phase gas–grain model (freeze-out, desorption, 56 surface reactions with reaction–diffusion competition, 1% chemical desorption; UCLCHEM binding energies and surface network plus the C₃ → CH₃CCH hydrogenation chain). Best-fit time moves to 2.3 Myr.
+
+| | Gas-only (iter. 2) | Gas–grain (iter. 3) | Observed |
+|---|---|---|---|
+| Species within ×10 (of 136) | 56 | **90** | — |
+| Mean log error D | 2.29 | **1.24** | — |
+| CH₃CCH | 2.6×10⁻¹² | 2.8×10⁻⁹ | 1.2×10⁻⁸ |
+| CH₃OH | 2.7×10⁻¹⁵ | 1.4×10⁻⁸ | 4.8×10⁻⁹ |
+| C₆H₅CN | 5.5×10⁻¹³ | 1.5×10⁻¹¹ | 1.7×10⁻¹⁰ |
+| C₆H₅CCH | 5.7×10⁻¹³ | 1.8×10⁻¹¹ | 2.5×10⁻¹⁰ |
+| 1-C₁₀H₇CN | 1.8×10⁻¹⁹ | 5.8×10⁻¹⁴ | 7.4×10⁻¹¹ |
+| Indene | none | none | 9.0×10⁻¹⁰ |
+
+**Conclusions:**
+1. **Grain-surface formation of propyne, released by chemical desorption, does what the counterfactual predicted.** Propyne rises 1000-fold to within ×4 of observations, and benzonitrile and phenylacetylene follow to within ×11–14.
+2. **With grains on, only indene and cyanoindene remain Loop 2 (structural) problems.** Everything else is now within the model's propagated uncertainty.
+3. **For the cyanonaphthalenes that is mostly because the model is very uncertain.** Their predicted spread is ~3 dex at 2.3 Myr, so a 10³ gap is not yet distinguishable from rate uncertainty. The loop's answer is to pin down the controlling rates first (top significant: C⁺ + CH₃ → C₂H⁺ + H₂, and O freeze-out).
+4. **Caveats:** the C₃-chain binding energies are estimates; the chemical-desorption efficiency is uncertain (1% vs 3% shifts benzonitrile by ×2); the best-fit time is late (2.3 Myr) and should be cross-checked against a three-phase code.

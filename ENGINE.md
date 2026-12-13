@@ -15,12 +15,11 @@ researcher runs the chosen calculation and records the result; the next iteratio
 ## Quick start
 
 ```powershell
-cd engine
 uv venv --python 3.13 .venv
 uv pip install --python .venv -e ".[dev]"
 .venv\Scripts\chemspace baseline                         # ~10 s: run TMC-1, validate, judge
 .venv\Scripts\chemspace loop --samples 160 --workers 11  # ~5 min: one loop iteration, writes runs/tmc1/iteration_NNN/report.md
-.venv\Scripts\python -m pytest -q                        # 19 tests
+.venv\Scripts\python -m pytest -q                        # 31 tests (set CHEMSPACE_WSL_TESTS=1 to include the PySCF test)
 ```
 
 Record a result (it then supersedes the database value in every later iteration):
@@ -72,6 +71,29 @@ so it needs new ring-growth chemistry. Full write-up: [`runs/tmc1-aromatics/FIND
   --replace-duplicates --obs data/observations/tmc1_aromatics.csv --targets C6H5CN,1-C10H7CN --clamp CH3CCH=1.2e-8
 ```
 
+## Capabilities (foundations)
+
+ChemSpace's experiments are calculations. Each runs as a **job** (`jobs.py`): a JSON spec with a content hash, so
+identical calculations are never repeated. A job is run by an executor (in-process, or under WSL where PySCF lives;
+an HPC executor would use the same file-in, file-out contract), and its result can be written to the library with
+the job id as its reference (`library.record_rate_from_job`).
+
+| Capability | Module | What works now | Validated against |
+|---|---|---|---|
+| **Quantum chemistry** | `qc.py` (PySCF, via WSL) | Energies (HF, DFT, MP2, CCSD(T)); geometry optimisation; harmonic frequencies and ZPE; dipole, finite-field polarisability, rotational constants; counterpoise-corrected binding energies | H₂O dipole 1.854 D (exp. 1.855); H₂O polarisability 1.445 Å³ (exp. ~1.45); CO B = 1.932 cm⁻¹ (exp. Bₑ 1.931); water dimer 4.4 kcal/mol (CCSD(T)/CBS 4.97; small basis) |
+| **Rate theory** | `rates.py` | Langevin, Su–Chesnavich ion–dipole and dispersion capture; TST with partition functions; Wigner and Eckart tunnelling; fit to the UMIST/KIDA Kooij form | Analytic Langevin; Eckart → Wigner at high T; Kooij fit round-trip |
+| **Photochemistry** | `photo.py` | TDDFT excitations → broadened cross-sections → photorates in the Draine ISRF (UMIST PH α) | H₂O → OH + H: 5.7×10⁻¹⁰ s⁻¹ vs RATE22/Heays et al. 2017 7.7×10⁻¹⁰ s⁻¹ |
+| **Molecular dynamics** | `md.py` | Velocity Verlet and BAOAB Langevin; Lennard-Jones, Morse and ab initio (PySCF gradient) forces; sticking-probability driver | Morse H₂ vibrational frequency within 2%; NVE energy conservation |
+| **Surface chemistry** | `surface.py`, `data/surface/` | Two-phase gas–grain rate equations: freeze-out, thermal / cosmic-ray / photo desorption, diffusive surface reactions with tunnelling and reaction–diffusion competition, chemical desorption; UCLCHEM binding energies and surface network (MIT) plus the C₃ → CH₃CCH chain | Element conservation 10⁻¹⁵; water ice ~10⁻⁴; TMC-1 fit improves from 56 to 90 of 136 species within ×10 |
+| **Atmospheric chemistry** | `atmosphere.py` | 1-D column: eddy diffusion, two-body, three-body fall-off and photolysis with slant-path optical depth, surface deposition, steady state | Chapman ozone layer: number-density peak 26 km, mixing-ratio peak ~40 km, 438 DU (pure-O Chapman overestimates Earth's ~300 DU) |
+
+**First closed-loop experiment.** The policy ranked H₃⁺ + C → CH⁺ + H₂ (RATE22 2.0×10⁻⁹, factor-2 uncertainty) as the
+top calculation. A rung-2 job computed α(C) = 1.86 Å³ (B3LYP/aug-cc-pVTZ); a rung-1 capture job gave
+k = 2.06×10⁻⁹ cm³ s⁻¹; the result is in `library/library.jsonl` with uncertainty ×1.5 and the job chain as its
+reference, and every later run uses it.
+
+Run with gas–grain chemistry: add `--grains` (and `--cd 0.01` for the chemical-desorption efficiency) to `baseline` or `loop`.
+
 ## What each module does
 
 | Loop component | Module | v0.1 contents |
@@ -85,6 +107,8 @@ so it needs new ring-growth chemistry. Full write-up: [`runs/tmc1-aromatics/FIND
 | Decision policy | `sensitivity.py`, `policy.py` | Lognormal Monte Carlo over all rates, Spearman ranking with multiple-testing-corrected significance, Loop 1 / Loop 2 classification, cost-ladder rung and method per reaction, priority = information gain / cost |
 | Memory | `library.py`, `library/library.jsonl` | Append-only property library; refuses values without method, provenance and reference; feeds back into the network |
 | Orchestration | `loop.py`, `cli.py` | One loop iteration, Markdown + JSON report |
+| Experiments | `jobs.py`, `qc.py`, `rates.py`, `photo.py`, `md.py` | Jobs and executors; the calculations on the cost ladder |
+| Environments | `surface.py`, `atmosphere.py` | Gas–grain chemistry; 1-D planetary columns |
 
 ## Validation so far
 
@@ -103,17 +127,20 @@ Remaining differences from the published model (for example HC₃S, CH₂NH, C�
 
 ## Known limits of v0.1
 
-- **Gas phase only.** No freeze-out or grain-surface chemistry, so ice-formed molecules (CH₃OH, CH₃OCH₃, HCOOCH₃, ...) are correctly flagged as Loop 2 problems but cannot be fixed yet.
-- **Aromatic extension is literature-limited.** Of its 92 reactions, 43 are estimates (factor-10 uncertainty) and none has a low-temperature measurement. The two most relevant 2026 papers (Loison & Jacovella, A&A 715, A35, on C-atom addition; A&A 709, A255, on benzene) could not be read in full, so their reactions are not yet included. The Burkhardt et al. 2021 indene ion rates were read from scrambled text and need a spot-check against the journal table.
+- **Grain chemistry is a two-phase rate-equation model.** No ion freeze-out, no bulk ice (three-phase), no non-diffusive mechanisms; photodesorption uses a sub-monolayer approximation. Binding energies are single values (UCLCHEM file), three of them (C₃, C₃H, CH₂CCH) are estimates, and the Hickson et al. 2016 citation for the C₃ chain is from memory and must be checked.
+- **Quantum chemistry is foundation-level.** No transition-state search yet (TST needs a TS geometry supplied); no dispersion correction for DFT binding energies; ice is represented by small clusters. Photorates lack the dust-shielding factor γ and the cosmic-ray-induced UV field.
+- **The atmosphere model is checked only on Chapman ozone** with rounded, illustrative band parameters; a real planetary network (e.g. Titan) needs wavelength-resolved cross-sections and a sourced network.
+- **Aromatic extension is literature-limited.** Of its 92 reactions, 43 are estimates (factor-10 uncertainty) and none has a low-temperature measurement. The two most relevant 2026 papers (Loison & Jacovella, on C-atom addition — publication status unclear; A&A 709, A255, on benzene) could not be read in full, so their reactions are not yet included. The Burkhardt et al. 2021 indene ion rates were read from scrambled text and need a spot-check against the journal table.
 - **No network growth yet.** Loop 2 produces questions with flux diagnostics, not proposed pathways.
-- **Experiments are not executed automatically.** The cost ladder chooses and justifies them; people run them.
+- **Experiments are not yet launched automatically from the policy.** The job layer runs them; mapping each proposal to a job spec (geometries, method choice) still needs a person.
 - **Sensitivity is brute-force Monte Carlo** (~1–2 s per sample per core). A differentiable solver would give exact local sensitivities.
 
 ## Next steps (Phase 0 → Phase 1)
 
-1. Cross-check against UCLCHEM once `gfortran` is installed in WSL (`sudo apt-get install -y gfortran`). The UCLCHEM source is already cloned at `~/chemspace/UCLCHEM` in WSL.
-2. Add KIDA (kida.uva.2024) as a second network, with its per-reaction uncertainty factors F₀ and g.
-3. Add the Loison & Jacovella 2026 C-addition network and the A&A 709, A255 benzene revisions (needs the PDFs), and styrene chemistry for an indene source.
-4. Implement the first Loop 1 executor: capture-theory rates (rung 1) using dipole moments from `rate22_dipole.specs` plus polarizabilities.
-5. Begin the **grow** operation: reaction families with capture-theory triage, starting from the benzonitrile supply question.
-6. Add freeze-out and a simple grain-surface module, or use UCLCHEM/NAUTILUS for grain chemistry.
+1. **Automate proposal → job.** For rung-1 proposals, build the capture job automatically from library or QC dipoles and polarisabilities.
+2. **Binding-energy and diffusion distributions** on larger amorphous-ice clusters (with dispersion-corrected DFT), starting with the species the surface sensitivity ranks highest (O freeze-out already appears).
+3. **Transition-state search** (NEB / dimer via geomeTRIC or ASE) so that rung-3 barriers run end to end.
+4. **Network growth:** reaction families with capture-theory triage, aimed at the indene and cyanoindene gap, the only remaining Loop 2 problems with grains on.
+5. **UCLCHEM / NAUTILUS cross-check** of the gas–grain results (UCLCHEM needs `gfortran` in WSL: `sudo apt-get install -y gfortran`).
+6. **A sourced Titan network** in the 1-D column model, with wavelength-resolved cross-sections, as the first planetary target.
+7. **KIDA** (kida.uva.2024) as a second gas-phase network with its F₀ and g uncertainty factors.

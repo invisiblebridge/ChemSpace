@@ -1,0 +1,12 @@
+{
+  "kind": "photo.tddft",
+  "inputs": {
+    "atoms": "O 0 0 0.1173; H 0 0.7572 -0.4692; H 0 -0.7572 -0.4692",
+    "method": "b3lyp",
+    "basis": "aug-cc-pvdz",
+    "nstates": 8,
+    "threshold_eV": 6.0
+  },
+  "rung": 2,
+  "purpose": "validation: H2O photodissociation"
+}

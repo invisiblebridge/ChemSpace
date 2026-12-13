@@ -1,0 +1,11 @@
+{
+  "kind": "qc.properties",
+  "inputs": {
+    "atoms": "C 0 0 0",
+    "spin": 2,
+    "method": "b3lyp",
+    "basis": "aug-cc-pvtz"
+  },
+  "rung": 2,
+  "purpose": "polarisability of C for H3+ + C capture rate"
+}
