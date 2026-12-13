@@ -1,6 +1,6 @@
 # ChemSpace
 
-**Computational astrochemistry, from molecular properties to telescope observations.**
+**Computationally understand how molecules form, react, transform and organise across the environments of the universe through a virtual chemical environment of space**
 
 How does carbon become a pair of fused rings in a cloud at 10 K? What changes when a molecule lands on an icy grain? Which traces of that chemistry could a telescope pick up?
 
